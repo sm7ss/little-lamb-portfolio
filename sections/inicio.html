@@ -1,37 +1,15 @@
 <div class="pochette-frame box-inicio">
 <header class="pochette-top-banner">
-    <!-- Guirnalda superior y laterales suaves -->
-    <div class="top-vine" aria-hidden="true">
-    <span>✿</span><span>🌿</span><span>❀</span><span>✿</span><span>🌿</span><span>❀</span>
-    <span class="vine-gap"></span>
-    <span>❀</span><span>🌿</span><span>✿</span><span>❀</span><span>🌿</span><span>✿</span>
-    </div>
-    <div class="side-vine left-vine" aria-hidden="true">✿<br>🌿<br>❀<br>✿</div>
-    <div class="side-vine right-vine" aria-hidden="true">✿<br>🌿<br>❀<br>✿</div>
-
-    <!-- Bloque central -->
+    <img src="assets/flores.png" alt="" class="banner-flowers-half flowers-left" aria-hidden="true" />
+  <img src="assets/flores.png" alt="" class="banner-flowers-half flowers-right" aria-hidden="true" />
+    <!-- Bloque central encima de la imagen -->
     <div class="banner-center">
-    <div class="banner-emblem" aria-hidden="true">🐑</div>
-    <span class="banner-kicker">LITTLE TALE OF DATA &amp; ANALYTICS</span>
-    <h1 class="banner-title">Sharon’s Pochette</h1>
-    <p class="banner-subtitle">texto de relleno para el subtítulo aquí</p>
+        <div class="banner-emblem" aria-hidden="true">🐑</div>
+        <span class="banner-kicker">LITTLE TALE OF DATA &amp; ANALYTICS</span>
+        <h1 class="banner-title">Sharon’s Pochette</h1>
+        <p class="banner-subtitle">texto de relleno para el subtítulo aquí</p>
     </div>
-
-    <!-- Arcos grandes que llegan de esquina a esquina -->
-    <svg class="banner-scallop" viewBox="0 0 900 25" preserveAspectRatio="none" aria-hidden="true">
-    <path
-        d="M0,0 L900,0 L900,4
-        Q825,44 750,4
-        Q675,44 600,4
-        Q525,44 450,4
-        Q375,44 300,4
-        Q225,44 150,4
-        Q75,44 0,4 Z"
-        fill="#fff8ee"
-    />
-    </svg>
 </header>
-
 <div class="pochette-sheet-box">
     <!-- PÁGINA IZQUIERDA -->
     <section class="sheet-page sheet-left">
@@ -86,14 +64,81 @@
             class="stitched-patch-img"
         />
         </div>
-
     </section>
+    <!-- PÁGINA DERECHA -->
+    <section class="sheet-page sheet-right">
+        <!-- 👇 1. NUEVO: Costura vertical en medio de las dos páginas -->
+        <div class="center-stitch-seam" aria-hidden="true"></div>
 
+        <!-- 👇 2. NUEVO: Tarjeta crema superior (tapa la mitad de arriba de la cenefa) -->
+        <article class="right-storybook-card">
+        <div class="storybook-card-inner">
+            <!-- Aquí adentro meteremos la ilustración, título y notita -->
+        </div>
+        <div class="storybook-card-lace" aria-hidden="true"></div>
+        </article>
+        <img
+        src="assets/conejito_servilleta.png"
+        alt=""
+        class="right-napkin-img"
+        aria-hidden="true"
+        />
+        <!-- Área de trabajo de la página derecha (esto ya lo tenías) -->
+        <div class="page-workarea">
+        <div class="napkin-patch">
+            <img src="assets/patch.png" alt="" class="napkin-img" aria-hidden="true" />
+            <div class="napkin-content">
+                <!-- Aquí puedes poner texto, una fotito o dejarlo vacío si es solo decoración -->
+            </div>
+        </div>
+        <!-- Aquí irá lo de abajo (bolsillo, botones y medallón) -->
+        <!-- Decoración inferior de la página derecha -->
+        <div class="right-bottom-deco">
+            <!-- Columna izquierda: bolsillito + etiquetita abajo -->
+            <div class="right-pocket-group">
+                <div class="pocket-with-button">
+                <img src="assets/bolso.png" alt="" class="deco-pocket-img" />
+                </div>
+                <img src="assets/la_petite.png" alt="" class="deco-small-tag-img" />
+            </div>
 
-
-    <!-- Aquí irá la PÁGINA DERECHA (<section class="sheet-page sheet-right">) cuando la armemos -->
+            <div class="right-medallion-absolute">
+                <img src="assets/pegatina.png" alt="S Pochette" class="deco-medallion-img" />
+            </div>
+        </div>
+        <!-- Tira cremita inferior con conejitos y tréboles -->
+        <div class="bottom-bunny-strip" aria-hidden="true">
+            <img src="assets/flor_verde.jpg" alt="" class="strip-clover" />
+            <img src="assets/conejito2.jpg" alt="" class="strip-bunny bunny-hop" />
+            <img src="assets/flor_verde.jpg" alt="" class="strip-clover" />
+            <img src="assets/conejito1.jpg" alt="" class="strip-bunny bunny-hop delay-1" />
+            <img src="assets/flor_verde.jpg" alt="" class="strip-clover" />
+            <img src="assets/conejito2.jpg" alt="" class="strip-bunny bunny-hop delay-2" />
+            <img src="assets/flor_verde.jpg" alt="" class="strip-clover" />
+            <img src="assets/conejito1.jpg" alt="" class="strip-bunny bunny-hop delay-3" />
+            <img src="assets/flor_verde.jpg" alt="" class="strip-clover" />
+        </div>
+        </div>
+        <!-- Cenefa lateral derecha en espejo (esto ya lo tenías) -->
+        <aside class="vintage-side-band band-right" aria-hidden="true">
+        <div class="band-pattern">
+            <img src="assets/liston_flores.jpg" alt="" class="band-motif motif-floral" />
+            <img src="assets/mono.jpg" alt="" class="band-motif motif-bow" />
+            <img src="assets/liston_flores.jpg" alt="" class="band-motif motif-floral" />
+            <img src="assets/mono.jpg" alt="" class="band-motif motif-bow" />
+            <img src="assets/liston_flores.jpg" alt="" class="band-motif motif-floral" />
+            <img src="assets/mono.jpg" alt="" class="band-motif motif-bow" />
+            <img src="assets/liston_flores.jpg" alt="" class="band-motif motif-floral" />
+            <img src="assets/mono.jpg" alt="" class="band-motif motif-bow" />
+        </div>
+        <!-- Cinta terracota + borde encaje -->
+        <div class="binding-spine"></div>
+        <!-- Etiqueta vertical -->
+        <div class="fabric-tag tag-right">Craft &amp; Code</div>
+        </aside>
+    </section>
+    </section>
 </div>
-
 <!-- Etiqueta marrón inferior derecha -->
 <span class="banner-ribbon-tag">cozy engineer</span>
 </div>
