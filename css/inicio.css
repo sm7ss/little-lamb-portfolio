@@ -47,6 +47,22 @@
   position: relative;
 }
 
+.top-lace-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 46px;
+  background-color: transparent;
+  background-image: url('../assets/encaje_superior.jpg'); /* Tu imagen */
+  background-repeat: repeat-x;
+  background-position: top center;
+  background-size: auto 100%;
+  /* Sin mix-blend-mode para que respete su color cremita original */
+  z-index: 5;
+  pointer-events: none;
+}
+
 .pochette-top-banner {
   background-color: #fff8ee;
   height: 17%;
@@ -183,18 +199,6 @@
   position: relative;
 }
 
-/* Tira superior de encaje que cruza por arriba */
-.top-lace-bar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 15px;
-  background-color: #fff8ee;
-  background-size: 14px 15px;
-  z-index: 5;
-}
-
 .sheet-page {
   display: flex;
   height: 100%;
@@ -294,8 +298,8 @@
 /* Etiqueta vertical amarillita tipo costura */
 .fabric-tag {
   position: absolute;
-  width: 15px;
-  padding: 8px 0;
+  width: 20px;
+  padding: 15px 0;
   background-color: #f6e7a8;
   border: 1px dashed #c8ae5d;
   box-shadow: 1px 1px 3px rgba(74, 53, 47, 0.14);
@@ -311,7 +315,7 @@
 }
 
 .tag-top {
-  top: 24px;
+  top: 60px; /* Antes era 24px; así nace justo debajo del encaje */
   right: -18px;
 }
 
@@ -323,15 +327,156 @@
 .page-workarea {
   flex: 1;
   min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: 38px;    /* Espacio libre debajo del encaje superior */
+  padding-bottom: 48px; /* Espacio libre encima de los conejitos */
 }
 
+/* =========================================
+   TIRA CREMITA INFERIOR CON CONEJITOS
+   ========================================= */
+.bottom-bunny-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
 
+  /* Tu tira cremita limpia de fondo */
+  background-image: url('../assets/tira_cremita_inferior.jpeg');
+  background-repeat: repeat-x;
+  background-position: top center;
+  background-size: auto 100%;
 
+  /* Acomodo horizontal de tréboles y conejitos */
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 8px 10px 0px;
+  z-index: 4;
+  pointer-events: none;
+}
 
+.strip-clover,
+.strip-bunny {
+  mix-blend-mode: multiply; /* Borra el fondo blanco de los recortes */
+  display: block;
+  object-fit: contain;
+  user-select: none;
+}
 
+.strip-clover {
+  height: 20px;
+  width: auto;
+}
 
+.strip-bunny {
+  height: 35px;
+  width: auto;
+}
 
+/* Saltito sutil opcional (si los prefieres quietos, borra esto) */
+.bunny-hop {
+  animation: bunnyHop 2.8s ease-in-out infinite;
+}
 
+.delay-1 { animation-delay: 0.4s; }
+.delay-2 { animation-delay: 0.8s; }
+.delay-3 { animation-delay: 1.2s; }
+
+@keyframes bunnyHop {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-3deg);
+  }
+}
+
+.top-lace-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 38px;
+  background-image: url('../assets/top_lace.png'); /* Tu imagen */
+  background-repeat: repeat-x;
+  background-position: top center;
+  background-size: auto 100%;
+  /* Sin mix-blend-mode para que respete su color cremita original */
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* =========================================
+   BOTONES + ETIQUETA ILUSTRADOS (ESQUINA INFERIOR)
+   ========================================= */
+.workarea-footer-deco {
+  margin-top: auto; /* Empuja el bloque justo arriba de los conejitos */
+  margin-left: auto; /* Lo alinea a la derecha */
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 0 7px 15px 0;
+  position: relative;
+  z-index: 3;
+}
+
+/* Contenedor para acomodar los dos botones en diagonal */
+.deco-buttons {
+  position: relative;
+  width: 36px;
+  height: 117px;
+  flex-shrink: 0;
+}
+
+.craft-btn-img {
+  position: absolute;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(110, 78, 66, 0.18));
+  user-select: none;
+  animation: cradleRock 3.6s ease-in-out infinite; /* 👈 Aquí estaba el detalle */
+}
+
+/* Botón superior (flor durazno) */
+.btn-flower-img {
+  top: 0;
+  right: -49px;
+  width: 48px;
+  height: auto;
+}
+
+/* Botón inferior (amarillo) */
+.btn-round-img {
+  bottom: 25px;
+  left: -3px;
+  width: 46px;
+  height: auto;
+  animation-delay: -1.8s;
+}
+
+/* Vaivén suave de izquierda a derecha tipo cuna */
+@keyframes cradleRock {
+  0%, 100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+/* Etiqueta rectangular del patito (estática) */
+.stitched-patch-img {
+  display: block;
+  width: 155px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(110, 78, 66, 0.18));
+  user-select: none;
+}
 
 
 
