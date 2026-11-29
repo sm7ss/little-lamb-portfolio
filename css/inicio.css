@@ -7,8 +7,6 @@
   border-radius: 18px;
   border: 2px solid rgba(74, 53, 47, 0.16);
   background-color: #fde8d6; /* Tu durazno pastel base */
-
-  /* Puntitos en los cruces + líneas diagonales en rombo */
   background-image:
     radial-gradient(circle 2.5px at 0px 0px, #fffdf8 90%, rgba(182, 139, 120, 0.45) 95%, transparent 100%),
     radial-gradient(circle 2.5px at 0px 36px, #fffdf8 100%, rgba(182, 139, 120, 0.45) 100%, transparent 100%),
@@ -32,7 +30,6 @@
       transparent 25.4px,
       transparent 50.8px
     );
-
   background-size: 72px 72px, 72px 72px, 72px 72px, 72px 72px;
   box-shadow: inset 0 0 0 3px rgba(255, 253, 248, 0.4);
 }
@@ -45,6 +42,7 @@
   flex-direction: column;
   overflow: hidden;
   position: relative;
+  gap: 0;
 }
 
 .top-lace-bar {
@@ -64,99 +62,47 @@
 }
 
 .pochette-top-banner {
-  background-color: #fff8ee;
-  height: 17%;
-  margin: 4px 4px 0px;
-  padding: 10px 24px 22px;
-  border-radius: 14px 14px 0 0;
   position: relative;
-  text-align: center;
-  box-shadow: 0 3px 10px rgba(74, 53, 47, 0.08);
-}
-
-/* Guirnaldas superior y laterales */
-.top-vine {
+  width: 100%;
+  height: auto;
+  min-height: 170px; /* Mucho más compacto para que no empuje el libro */
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  font-size: 0.72rem;
-  color: #c89d7c;
-  padding: 0 6px;
+  justify-content: center;
+  padding: 0px 64px 25px; /* Padding más pegadito arriba y abajo */
+  /* Mantiene la proporción original sin estirarlo */
+  background-image: url('../assets/servilleta_banner.png');
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% auto; /* 👈 Esto quita el efecto "jalado" */
+
+  /* Sube el libro para pegarlo a las ondas (ajusta entre -10px y -25px si hace falta) */
+  margin-bottom: -14px;
+  z-index: 4;
 }
 
-.vine-gap {
-  width: 90px;
-}
-
-.side-vine {
-  position: absolute;
-  top: 28px;
-  font-size: 0.68rem;
-  line-height: 1.25;
-  color: #c89d7c;
-  pointer-events: none;
-}
-
-.left-vine {
-  left: 12px;
-}
-
-.right-vine {
-  right: 12px;
-}
-
-/* Centro tipográfico */
 .banner-center {
   position: relative;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  text-align: center;
 }
 
-.banner-emblem {
-  font-size: 1.15rem;
-  line-height: 1;
-  margin-bottom: 2px;
-}
-
-.banner-kicker {
-  font-size: 0.58rem;
-  letter-spacing: 0.16em;
-  color: var(--ink-soft);
-  font-weight: 700;
-}
-
-.banner-title {
-  font-family: 'Alex Brush', cursive;
-  font-size: 2.15rem;
-  font-weight: 400;
-  color: #6b4e3d;
-  line-height: 1.05;
-  margin-top: 1px;
-}
-
-.banner-subtitle {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 0.92rem;
-  color: var(--ink-soft);
-  margin-top: 1px;
-}
-
-.pochette-top-banner {
-  padding: 10px 24px 34px;
-}
-
-.banner-scallop {
+.banner-flowers-half {
   position: absolute;
-  left: 0;
-  bottom: -25px;
-  width: 100%;
-  height: 1;
-  z-index: 3;
-  display: block;
+  top: 1px;          /* Distancia desde arriba */
+  width: 28%;        /* Ajusta entre 40% y 48% según qué tanto quieras que se acerquen al centro */
+  height: auto;      /* Mantiene su proporción real */
+  z-index: 2;
   pointer-events: none;
+}
+
+.flowers-left {
+  left: 10px;
+}
+
+.flowers-right {
+  right: 10px;
+  transform: scaleX(-1); /* La voltea en espejo para el lado derecho */
 }
 
 /* =========================================
@@ -164,39 +110,42 @@
    ========================================= */
 .pochette-sheet-box {
   flex: 1;
-  margin: 35px 14px 12px;
+  margin: 18px 14px 12px;
   border-radius: 6px; /* Esquinas más rectas como hoja de papel real */
   background-color: #fde8d6;
-  /* Mismo acolchado de rombos suave adentro de las páginas */
-  background-image:
-    radial-gradient(circle 2.5px at 0px 0px, #fffdf8 90%, rgba(182, 139, 120, 0.45) 95%, transparent 100%),
-    radial-gradient(circle 2.5px at 0px 36px, #fffdf8 100%, rgba(182, 139, 120, 0.45) 100%, transparent 100%),
-    radial-gradient(circle 2.5px at 36px 0px, #fffdf8 100%, rgba(182, 139, 120, 0.45) 100%, transparent 100%),
-    
-    repeating-linear-gradient(
-      45deg,
-      transparent 0px,
-      transparent 24.4px,
-      rgba(138, 107, 94, 0.24) 24.4px,
-      rgba(138, 107, 94, 0.24) 25.4px,
-      transparent 25.4px,
-      transparent 50.8px
-    ),
-    repeating-linear-gradient(
-      -45deg,
-      transparent 0px,
-      transparent 24.4px,
-      rgba(138, 107, 94, 0.24) 24.4px,
-      rgba(138, 107, 94, 0.24) 25.4px,
-      transparent 25.4px,
-      transparent 50.8px
-    );
   background-size: 72px 72px, 72px 72px, 72px 72px, 72px 72px;
   box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.18);
   display: grid;
   grid-template-columns: 1fr 1fr;
   overflow: hidden;
   position: relative;
+}
+
+/* Corte central con pliegue y puntadas cruzadas tipo corsé */
+.pochette-sheet-box::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 45%;        /* Solo de la mitad hacia abajo (si lo quieres arriba, cambia a top: 0; height: 50%;) */
+  bottom: 0;
+  width: 16px;
+  transform: translateX(-50%);
+  z-index: 12;
+  pointer-events: none;
+
+  /* Puntadas en X (blanco + café suave) encima de una sombra de pliegue */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14' viewBox='0 0 16 14'%3E%3Cpath d='M3 2 L13 12 M13 2 L3 12' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' opacity='0.9'/%3E%3Cpath d='M3 2 L13 12 M13 2 L3 12' stroke='%23b68b78' stroke-width='0.7' stroke-linecap='round' opacity='0.45'/%3E%3C/svg%3E"),
+    linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(138, 107, 94, 0.12) 44%,
+      rgba(138, 107, 94, 0.22) 50%,
+      rgba(138, 107, 94, 0.12) 56%,
+      transparent 100%
+    );
+  background-repeat: repeat-y, no-repeat;
+  background-position: center, center;
 }
 
 .sheet-page {
@@ -478,59 +427,201 @@
   user-select: none;
 }
 
+/* Baja la etiqueta derecha y la saca del fondo rosa */
+.band-right .fabric-tag {
+  top: auto;
+  bottom: 73px; /* La baja justo arriba de la tira de conejitos / cozy engineer */
+  left: auto;
+  right: 63px; /* La saca hacia el borde derecho, fuera del rosa */
+}
 
+/* =========================================
+   PÁGINA DERECHA: ZONA INFERIOR (BOLSILLO + MEDALLÓN)
+   ========================================= */
+.right-bottom-deco {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start; /* Pega todo hacia la izquierda */
+  gap: 12px;
+  padding: 0 12px 0 13px; /* Menos espacio a la izquierda */
+  position: relative;
+  z-index: 6; /* Mayor que el z-index: 4 de los conejitos para quedar ENCIMA */
+}
 
+/* Columna izquierda: bolsillo arriba, etiqueta pegada abajo */
+.right-pocket-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
 
+.deco-pocket-img {
+  display: block;
+  width: 170px; /* Ajusta al tamaño de tu imagen */
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(110, 78, 66, 0.16));
+  user-select: none;
+}
 
+/* Patch bajado para que tape el listón y los conejitos de abajo */
+.deco-small-tag-img {
+  display: block;
+  width: 145px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(110, 78, 66, 0.16));
+  user-select: none;
+  margin-bottom: -36px; /* Lo empuja hacia abajo encima de la tira de conejitos */
+  position: relative;
+  z-index: 7;
+}
 
+/* =========================================
+   PÁGINA DERECHA: SERVILLETA BLANCA SUPERIOR
+   ========================================= */
+.sheet-right {
+  position: relative;
+}
 
+/* Asegura que la cenefa derecha quede debajo de la servilleta */
+.band-right {
+  position: absolute;
+  right: 0;
+  bottom: 0;      /* Cambia a bottom: 0; si la quieres en la mitad de abajo */
+  height: 55%; /* Solo la mitad */
+  z-index: 3;
+}
 
+.right-napkin-img {
+  position: absolute;
+  top: 15px;       /* Sube o baja este valor si tiene margen arriba */
+  left: -2px;
+  width: 101%;  /* Cubre todo el ancho de la página derecha, incluida la cenefa */
+  height: auto;
+  z-index: 5;   /* Encima de la cenefa (2) y debajo del medallón/bolso (6) */
+  pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgba(110, 78, 66, 0.14));
+  user-select: none;
+}
 
+.pocket-with-button {
+  position: relative;
+  display: inline-block;
+}
 
+.right-medallion-absolute {
+  position: absolute;
+  /* Centrado horizontal respecto a la sección útil de la página */
+  left: 52%; /* Como a la derecha está la cenefa, el centro visual de la hoja está un poco a la izquierda (prueba entre 42% y 48%) */
+  transform: translateX(-50%); /* Hace que el eje de rotación/posición sea su propio centro */
+  
+  /* Posicionamiento vertical para que tape justo la punta de la servilleta */
+  bottom: 0px; /* Ajusta este valor hacia arriba o abajo según el largo de tu servilleta */
+  
+  z-index: 7; /* Siempre por encima de la servilleta */
+  pointer-events: none; /* Permite clicks a través de él si hay algo interactivo detrás */
+}
 
+.deco-medallion-img {
+  display: block;
+  width: 155px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 5px rgba(110, 78, 66, 0.18));
+  user-select: none;
+}
 
+/* Patrón compartido para página izquierda y mitad de la derecha */
+.sheet-left,
+.sheet-right::before {
+  background-color: #fde8d6; /* Durazno pastel base */
+  background-image:
+    /* Puntitos blancos en las esquinas y centro de cada rombo */
+    radial-gradient(circle 3px at -1px 0px, #fffdf8 65%, rgba(182, 139, 120, 0.35) 85%, transparent 100%),
+    radial-gradient(circle 3px at 0px 36px, #fffdf8 65%, rgba(182, 139, 120, 0.35) 85%, transparent 100%),
+    radial-gradient(circle 3px at 36px 0px, #fffdf8 65%, rgba(182, 139, 120, 0.35) 85%, transparent 100%),
 
+    /* Líneas diagonales más suaves (opacidad 0.12) */
+    repeating-linear-gradient(
+      45deg,
+      rgba(138, 107, 94, 0.12) 0px,
+      rgba(138, 107, 94, 0.12) 1px,
+      transparent 1px,
+      transparent 50.91px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(138, 107, 94, 0.12) 0px,
+      rgba(138, 107, 94, 0.12) 1px,
+      transparent 1px,
+      transparent 50.91px
+    );
+  /* Tamaño del mosaico para que los puntitos coincidan exacto con los cruces */
+  background-size: 72px 72px, 72px 72px, 72px 72px, 72px 72px, 72px 72px, auto, auto;
+}
 
+/* Mitad izquierda de la página derecha */
+.sheet-right {
+  position: relative;
+  z-index: 1;
+}
 
+.sheet-right::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 55%; /* Mitad inferior */
+  z-index: -1;
+  pointer-events: none;
+}
 
+.napkin-patch {
+  position: absolute;
+  top: 60px;    /* Ajusta qué tan arriba o abajo la quieres */
+  right: 65px;  /* Cambia a left: 24px; si va del lado izquierdo */
+  width: 110px; /* Tamaño de tu servilleta */
+  z-index: 5;
+  pointer-events: none; /* Cámbialo a auto si vas a poner botones encima */
+}
 
+.napkin-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  /* Sombra sutil tipo recorte de scrapbook */
+  filter: drop-shadow(0 3px 6px rgba(138, 107, 94, 0.18));
+  /* Si tu imagen tiene fondo blanco (JPG), descomenta la línea de abajo: */
+  /* mix-blend-mode: multiply; */
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+.napkin-content {
+  position: absolute;
+  inset: 16%; /* Margen interno para que el texto no toque el encaje */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: auto;
+}
 
 /* Etiqueta marrón inferior derecha */
 .banner-ribbon-tag {
   position: absolute;
-  right: 16px;
-  bottom: 8px;
-  z-index: 4;
+  right: 28px;
+  top: 19.5%;
+  z-index: 6;
   background-color: #6b4e3d;
   color: #fffdf8;
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
   font-size: 0.78rem;
-  padding: 2px 12px;
-  border-radius: 3px;
+  padding: 3px 12px;
+  border-radius: 1px;
   box-shadow: 0 2px 5px rgba(74, 53, 47, 0.22);
 }
