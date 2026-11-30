@@ -1,54 +1,6 @@
 const navItems = document.querySelectorAll('.nav-item');
 const mainCanvas = document.getElementById('main-canvas');
 
-const sections = {
-  inicio: {
-    boxClass: 'box-inicio',
-    title: 'Inicio 🐑',
-    desc: 'Caja de prueba para la vista principal. Aquí irá tu bienvenida y resumen.'
-  },
-  proyectos: {
-    boxClass: 'box-proyectos',
-    title: 'Proyectos 📊',
-    desc: 'Caja de prueba para tus pipelines y proyectos de datos.'
-  },
-  stack: {
-    boxClass: 'box-stack',
-    title: 'Stack 🛠️',
-    desc: 'Caja de prueba para herramientas, lenguajes y arquitectura.'
-  },
-  personal: {
-    boxClass: 'box-personal',
-    title: 'Personal 🎀',
-    desc: 'Caja de prueba para tu sección más cozy / ilustrada.'
-  },
-  contacto: {
-    boxClass: 'box-contacto',
-    title: 'Contacto ✉️',
-    desc: 'Caja de prueba para enlaces, redes y contacto.'
-  }
-};
-
-function renderSection(sectionKey) {
-  const data = sections[sectionKey] || sections.inicio;
-  mainCanvas.innerHTML = `
-    <div class="section-box ${data.boxClass}">
-      <h1 class="section-title">${data.title}</h1>
-      <p class="section-desc">${data.desc}</p>
-    </div>
-  `;
-}
-
-navItems.forEach((item) => {
-  item.addEventListener('click', () => {
-    navItems.forEach((btn) => btn.classList.remove('active'));
-    item.classList.add('active');
-
-    const sectionKey = item.dataset.section;
-    renderSection(sectionKey);
-  });
-});
-
 async function loadSectionHTML(sectionKey) {
   const response = await fetch(`sections/${sectionKey}.html`);
   if (!response.ok) {
@@ -64,6 +16,30 @@ async function renderSection(sectionKey) {
     mainCanvas.innerHTML = `<p>Error cargando ${sectionKey}.</p>`;
   }
 }
+
+navItems.forEach((item) => {
+  item.addEventListener('click', () => {
+    navItems.forEach((btn) => btn.classList.remove('active'));
+    item.classList.add('active');
+
+    const sectionKey = item.dataset.section;
+    renderSection(sectionKey);
+  });
+});
+
+// Cambio de pestañas dentro de la sección Proyectos
+mainCanvas.addEventListener('click', (e) => {
+  const tab = e.target.closest('.proyecto-tab');
+  if (!tab) return;
+
+  const allTabs = mainCanvas.querySelectorAll('.proyecto-tab');
+  allTabs.forEach((btn) => btn.classList.remove('active'));
+  tab.classList.add('active');
+
+  // Aquí luego llamaremos a la función que cambia el contenido de cada proyecto
+  const projectKey = tab.dataset.project;
+  console.log('Proyecto seleccionado:', projectKey);
+});
 
 // Renderiza la sección inicial al cargar
 renderSection('inicio');
