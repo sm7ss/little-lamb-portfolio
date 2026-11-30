@@ -1,0 +1,453 @@
+/* ===== PALETA ROSA PASTEL + COCOA SUAVE ===== */
+.proyectos-page {
+  --rose-base: #f4d9d6;
+  --rose-accent: #e5b8b4;
+  --cream-bg: #fffdf7;
+  --cream-note: #fdf4ee;
+  --cocoa-light: #b89791;
+  --cocoa-mid: #9c7973;
+  --cocoa-dark: #7d5a58;
+
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  font-family: 'Quicksand', sans-serif;
+  color: var(--cocoa-dark);
+}
+
+/* Marco exterior rayado vertical en cocoa suave */
+.cafe-frame {
+  border: 8px solid var(--cocoa-dark);
+  padding: 0px 20px;
+  border-radius: 26px;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+  background-image: repeating-linear-gradient(
+    to right,
+    #b2918b 0px,
+    #b2918b 6px,
+    #a5847e 6px,
+    #a5847e 12px
+  );
+  box-shadow: 0 10px 28px rgba(125, 90, 88, 0.16);
+}
+
+/* ===== TOLDO + LETRERO CENTRAL ===== */
+.cafe-header {
+  position: relative;
+  margin: 0 -22px 14px;
+  padding-bottom: 10px;
+}
+
+.dots {
+    height: 2px;
+    order: 2;
+    border-top: 2px dotted #fffdf8;
+}
+
+.cafe-line {
+    height: 30px;
+    background-color: var(--cocoa-mid);
+    border-bottom: 3px solid var(--cocoa-dark);
+    border-top: 3px solid var(--cocoa-dark);
+    box-shadow: 3px 3px -6px rgba(249, 246, 246, 0.38);
+}
+
+.cafe-awning {
+  display: flex;
+  width: 100%;
+  height: 40px;
+}
+
+.awning-flap {
+  flex: 1;
+  height: 53px;
+  border-radius: 0 0 50px 50px;
+  border: 2px solid var(--cocoa-dark);
+  border-top: none;
+  box-sizing: border-box;
+  box-shadow: 0px 1px 2px rgba(249, 246, 246, 0.38);
+}
+
+.awning-flap.pink {
+  background-color: var(--rose-base);
+}
+
+.awning-flap.cream {
+  background-color: var(--cream-bg);
+}
+
+.cafe-sign {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--cocoa-mid);
+  border: 3px solid var(--cocoa-dark);
+  border-radius: 30px;
+  padding: 13px 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 253, 247, 0.35),
+    0 4px 10px rgba(125, 90, 88, 0.25);
+  z-index: 5;
+}
+
+.sign-deco {
+  color: var(--rose-base);
+  font-size: 0.9rem;
+}
+
+.sign-text {
+  text-align: center;
+  color: var(--cream-bg);
+}
+
+.sign-text h2 {
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  letter-spacing: 0.5px;
+}
+
+.sign-text p {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--rose-base);
+}
+
+/* ===== PESTAÑAS TIPO FÓLDER ===== */
+.cafe-folder-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--cream-bg);
+  padding: 15px 20px 4px;
+  border-radius: 20px 20px 0 0;
+  position: relative;
+  z-index: 3;
+  box-shadow: inset 0 6px 0 -4px transparent;
+}
+
+/* Línea punteada decorativa arriba de la pestaña */
+.cafe-folder-tabs::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 9px;
+    right:9px;
+    bottom: 0;
+    border-radius: 20px 20px 0 0;
+
+    border-top: 2px dashed var(--rose-accent);
+    border-left: 2px dashed var(--rose-accent);
+    border-right: 2px dashed var(--rose-accent);
+
+    pointer-events: none;
+}
+
+.proyecto-tab {
+  background: transparent;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.95rem;
+  color: var(--cocoa-light);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.proyecto-tab .tab-icon {
+  color: var(--rose-accent);
+  font-size: 0.9rem;
+}
+
+.proyecto-tab:hover {
+  color: var(--cocoa-dark);
+  background-color: #faf0ee;
+}
+
+.proyecto-tab.active {
+  color: var(--cocoa-dark);
+  background-color: var(--rose-base);
+}
+
+/* ===== HOJA PRINCIPAL ===== */
+.cafe-sheet {
+    height: 77%;
+    background-color: var(--cream-bg);
+    border-radius: 0 22px 22px 22px;
+    padding: 20px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    z-index: 2;
+}
+
+.cafe-sheet::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 9px;
+    right: 9px;
+    bottom: 12px;
+    border-radius: 0px 20px 20px 20px;
+    border-left: 2px dashed var(--rose-accent);
+    border-right: 2px dashed var(--rose-accent);
+    border-bottom: 2px dashed var(--rose-accent);
+    pointer-events: none;
+}
+
+/* ===== BANNER RAYADO DIAGONAL ===== */
+.cafe-hero-banner {
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--cream-bg);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--cocoa-mid) 0px,
+    var(--cocoa-mid) 14px,
+    #a88680 14px,
+    #a88680 28px
+  );
+}
+
+.hero-title {
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+}
+
+.hero-subtitle {
+  margin: 4px 0 12px;
+  font-size: 0.88rem;
+  color: #fcefed;
+}
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pill {
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: 2px solid var(--cocoa-dark);
+}
+
+.pill-light {
+  background-color: var(--cream-bg);
+  color: var(--cocoa-dark);
+}
+
+.pill-cocoa {
+  background-color: var(--cocoa-light);
+  color: var(--cream-bg);
+}
+
+/* Círculo derecho con puntitos */
+.hero-circle {
+  width: 86px;
+  height: 86px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 4px solid var(--cream-bg);
+  background-color: var(--rose-base);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.7) 2px, transparent 2px);
+  background-size: 12px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  box-shadow: 0 3px 8px rgba(125, 90, 88, 0.2);
+}
+
+/* ===== CUADRÍCULA BENTO (3 COLUMNAS) ===== */
+.cafe-bento {
+  display: grid;
+  grid-template-columns: 165px 1fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+  height: 100%;
+}
+
+/* Columna izquierda */
+.bento-col-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mini-card {
+  background-color: var(--cream-note);
+  border: 2px solid var(--rose-accent);
+  border-radius: 12px;
+  padding: 12px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mini-label {
+  font-size: 0.75rem;
+  color: var(--cocoa-mid);
+}
+
+.mini-card strong {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  color: var(--cocoa-dark);
+}
+
+/* Botones divididos (icono + etiqueta cocoa) */
+.split-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.split-btn {
+  display: flex;
+  align-items: stretch;
+  text-decoration: none;
+  border: 2px solid var(--cocoa-mid);
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.9rem;
+  transition: transform 0.15s ease;
+}
+
+.split-btn:hover {
+  transform: translateY(-2px);
+}
+
+.split-icon {
+  width: 38px;
+  background-color: var(--cream-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px solid var(--cocoa-mid);
+}
+
+.split-label {
+  flex: 1;
+  background-color: var(--cocoa-mid);
+  color: var(--cream-bg);
+  padding: 7px 10px;
+  text-align: center;
+}
+
+.split-btn:nth-child(2) .split-label {
+  background-color: var(--rose-accent);
+  color: var(--cocoa-dark);
+}
+
+/* Columnas central y derecha */
+.bento-col-mid,
+.bento-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bento-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px dashed var(--rose-accent);
+}
+
+.badge-letter {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--rose-accent);
+  color: var(--cream-bg);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bento-heading h4 {
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.05rem;
+  color: var(--cocoa-dark);
+}
+
+.heading-sub {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--cocoa-light);
+}
+
+.bento-note {
+  background-color: var(--cream-note);
+  border: 2px solid var(--rose-accent);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  box-shadow: 0 3px 0 rgba(184, 151, 145, 0.35);
+}
+
+.bento-note p {
+  margin: 0;
+}
+
+.bento-media {
+  flex: 1;
+  min-height: 130px;
+  background-color: var(--rose-base);
+  border: 2px solid var(--cocoa-light);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cocoa-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  overflow: hidden;
+}
+
+/* ===== PIE RAYADO ===== */
+.cafe-footer {
+  border-radius: 0 0 14px 14px;
+  padding: 8px;
+  text-align: center;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.82rem;
+  color: var(--cream-bg);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--cocoa-mid) 0px,
+    var(--cocoa-mid) 14px,
+    #a88680 14px,
+    #a88680 28px
+  );
+}
