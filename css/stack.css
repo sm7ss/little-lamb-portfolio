@@ -3,7 +3,7 @@
   --rose-base: #e3ece5;    /* Tu verde salvia base */
   --rose-soft: #f3f7f4;    /* Verde casi blanco para fondos activos */
   --rose-accent: #bfd1c3;  /* Salvia medio para líneas punteadas */
-  --cream-bg: #fffdf7;     /* Crema (mantiene coherencia con Inicio y Proyectos) */
+  --cream-bg: #fffaef;     /* Crema (mantiene coherencia con Inicio y Proyectos) */
   --cocoa-light: #a1b4a6;  /* Verde grisáceo suave (banner e íconos) */
   --cocoa-mid: #869a8b;    /* Verde musgo medio (bordes y pie) */
   --cocoa-dark: #637b69;   /* Verde bosque apagado (texto y marco principal) */
@@ -17,52 +17,108 @@
   color: var(--cocoa-dark);
 }
 
-/* Marco exterior */
+/* Marco exterior con patrón chevron (zig-zag) salvia y crema */
 .stack-frame {
+  width: 100%;
+  height: 100%;
   background-color: var(--rose-base);
+  background-image:
+    linear-gradient(135deg, var(--rose-accent) 25%, transparent 25%),
+    linear-gradient(225deg, var(--rose-accent) 25%, transparent 25%),
+    linear-gradient(45deg, var(--rose-accent) 25%, transparent 25%),
+    linear-gradient(315deg, var(--rose-accent) 25%, var(--cream-bg) 25%);
+  background-position:
+    8px 0,
+    8px 0,
+    0 0,
+    0 0;
+  background-size: 15px 15px;
+  background-repeat: repeat;
   border: 3px solid var(--cocoa-dark);
   border-radius: 24px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 10px 26px rgba(125, 90, 88, 0.14);
+  box-shadow: 0 10px 26px rgba(99, 123, 105, 0.14);
 }
 
-/* FALTA ESTO!!!!!!!!!!!!!!!!!!!1
-/* Cenefa superior limpia */
+/* Cenefa superior limpia con patrón gingham verde salvia y crema */
 .stack-top-trim {
-    height: 18%;
-    background-color: #869a8b;
-    background-image:
-        radial-gradient(
-            circle,
-            rgba(255, 253, 247, 0.35) 4px,
-            transparent 5.5px
-        ),
-        radial-gradient(
-            circle,
-            rgba(255, 253, 247, 0.35) 4px,
-            transparent 5.5px
-        );
-    background-size: 40px 40px;
-    background-position:
-        0 0,
-        20px 20px;
-    border-bottom: 2px dashed var(--cocoa-light);
+  position: relative;
+  height: 95px;
+  flex-shrink: 0;
+  background-color: var(--cocoa-mid);
+  background-image:
+    linear-gradient(90deg,
+      transparent 15%,
+      rgba(255, 253, 247, 0.25) 20%,
+      rgba(255, 253, 247, 0.25) 45%,
+      transparent 50%
+    ),
+    linear-gradient(90deg,
+      transparent 72%,
+      rgba(99, 123, 105, 0.28) 75%,
+      rgba(99, 123, 105, 0.28) 78%,
+      transparent 81%
+    ),
+    linear-gradient(180deg,
+      transparent 15%,
+      rgba(255, 253, 247, 0.25) 20%,
+      rgba(255, 253, 247, 0.25) 45%,
+      transparent 50%
+    ),
+    linear-gradient(180deg,
+      transparent 72%,
+      rgba(99, 123, 105, 0.28) 75%,
+      rgba(99, 123, 105, 0.28) 78%,
+      transparent 81%
+    );
+  background-size: 56px 56px;
 }
 
-/* Tarjeta interior de 2 columnas */
+.stack-top-scallops {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40px; /* Ajusta el alto según qué tan grandes quieras las ondas */
+  background-image: url("../assets/lazo_stack.png");
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: left top;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.stack-top-lace {
+  position: absolute;
+  bottom: -5px; /* Baja la mitad de su altura para quedar montado justo en la unión */
+  left: 0;
+  width: 100%;
+  height: 50px;  /* Altura visible de la tira de encaje */
+  background-image: url("../assets/servilleta_stack.png");
+  background-repeat: repeat-x;
+  background-size: auto 165%; /* Hace zoom para eliminar el margen vacío arriba/abajo */
+  background-position: center;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* 2. Tarjeta interior centrada horizontalmente */
 .stack-inner-card {
-    position: relative;
-    height: 100%;
-    margin: 30px;
-    padding: 20px 20px;
-    background-color: var(--cream-bg);
-    border-radius: 18px;
-    display: grid;
-    grid-template-columns: 300px 1fr;
-    gap: 22px;
-    align-items: stretch;
+  width: 90%;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 15px auto; /* El "auto" centra el 90% exactamente en medio */
+  padding: 10px 9px;
+  background-color: var(--cream-bg);
+  border-radius: 18px;
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 0;
+  align-items: stretch;
+  overflow: hidden;
 }
 
 .stack-inner-card::before {
@@ -73,27 +129,67 @@
     right: 5px;
     bottom: 5px;
     border-radius: 20px 20px;
-    border: 2px dashed var(--cocoa-light);
+    border: 2px dashed var(--cocoa-mid);
     pointer-events: none;
 }
 
 /* ===== COLUMNA IZQUIERDA (MY STACK) ===== */
 .stack-list-col {
   display: flex;
+  position: relative;
   flex-direction: column;
   gap: 12px;
-  padding-right: 18px;
-  border-right: 2px dashed var(--rose-accent);
+  background-color: var(--rose-base);
+  border-radius: 15px 0px 0px 15px;
+}
+
+.stack-list-col::before {
+  content: "";
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    bottom: 0px;
+    border-right: 2px dashed var(--cocoa-mid);
+    pointer-events: none;
+    z-index: 2;
 }
 
 .stack-list-header {
   display: flex;
-  align-items: center;
+  position: relative;
+  padding-top: 20px;
   justify-content: center;
   gap: 12px;
-  padding-bottom: 8px;
-  border-bottom: 2px solid var(--rose-base);
   color: var(--cocoa-mid);
+  height: 100px;
+  border-radius: 15px 0px 0px 0px;
+  background-image: url("../assets/liston_stack.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+}
+
+.stack-header-bow {
+  position: absolute;
+  left: 50%;
+  bottom: -25px; /* ¡Aquí lo subes o bajas en píxeles hasta que quede clavado sobre la cinta verde! */
+  transform: translateX(-50%);
+  width: 120px;  /* Ajusta el tamaño del moñito sin que se deforme */
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+  transform-origin: center 80%;
+  animation: bow-cradle 3s ease-in-out infinite;
+}
+
+@keyframes bow-cradle {
+  0%, 100% {
+    transform: translateX(-50%) rotate(-4deg);
+  }
+  50% {
+    transform: translateX(-50%) rotate(4deg);
+  }
 }
 
 .stack-list-header h3 {
@@ -108,6 +204,7 @@
 .stack-buttons {
   display: flex;
   flex-direction: column;
+  margin: 0px 35px;
   gap: 10px;
 }
 
@@ -166,30 +263,70 @@
 
 .stack-extra-badge {
   margin-top: auto;
+  width: 100%;
+  height: 100px; /* Altura suficiente para que el marco y el moñito luzcan completos sin aplastarse */
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 8px 12px;
-  border: 2px dashed var(--rose-accent);
-  border-radius: 999px;
-  background-color: var(--rose-soft);
-  font-size: 0.82rem;
-  color: var(--cocoa-mid);
+  /* Padding interno para que el texto no toque los bordes ni el moño de la derecha */
+  padding: 14px 24px;
+  /* Quitamos el borde y fondo anterior porque ahora los pone la imagen */
+  border: none;
+  background-color: transparent;
+  background-image: url("../assets/boton_stack.png");
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--cocoa-dark);
 }
 
-/* ===== COLUMNA DERECHA (DESCRIPCIÓN) ===== */
+/* Columna derecha limpia y sin desbordes */
 .stack-detail-col {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 14px;
+  padding: 16px 20px 0;
+  border-radius: 0 15px 15px 0;
+  background-color: var(--cream-bg);
+  background-image:
+    linear-gradient(135deg, rgba(227, 236, 229, 0.55) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(227, 236, 229, 0.55) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(227, 236, 229, 0.55) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(227, 236, 229, 0.55) 25%, var(--rose-soft) 25%);
+  background-position:
+    14px 0,
+    14px 0,
+    0 0,
+    0 0;
+  background-size: 28px 28px;
+  background-repeat: repeat;
 }
 
 .detail-banner {
-  background-color: var(--cocoa-light);
-  border: 2px solid var(--cocoa-mid);
-  border-radius: 14px;
-  padding: 12px 18px;
+  width: 100%;
+  min-height: 92px; /* Altura cómoda para que las filigranas de las 4 esquinas luzcan completas */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  color: var(--cream-bg);
-  box-shadow: inset 0 0 0 2px rgba(255, 253, 247, 0.4);
+  /* Padding lateral para que el título nunca choque con los arabescos de las esquinas */
+  padding: 14px 44px;
+  /* Quitamos el fondo sólido, borde y sombra interior anteriores */
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  background-image: url("../assets/margen_stack.png");
+  background-size: auto 100%;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 .detail-banner h2 {
@@ -197,17 +334,30 @@
   font-family: 'Fredoka', sans-serif;
   font-size: 1.55rem;
   line-height: 1.15;
+  color: var(--cocoa-dark); /* Verde bosque apagado para buen contraste sobre el crema */
 }
 
 .detail-banner p {
   margin: 4px 0 0;
   font-size: 0.85rem;
-  color: var(--rose-soft);
+  font-weight: 500;
+  color: var(--cocoa-mid);  /* Verde musgo medio para el subtítulo */
 }
 
 .detail-divider {
-  height: 2px;
-  border-top: 2px dashed var(--rose-accent);
+  width: 97%;
+  height: 32px;
+  border: none;
+  background-image: url("../assets/decoracion_stack.png");
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: center; /* Oculta el pequeño aire inicial izquierdo para que arranque pegadito al borde */
+  pointer-events: none;
+}
+
+/* Voltea verticalmente la espiral para que los rulos apunten hacia arriba */
+.detail-divider--flip {
+  transform: scaleY(-1);
 }
 
 .detail-block {
@@ -234,31 +384,23 @@
   font-size: 0.8rem;
 }
 
-/* ===== PIE CON PUNTITOS ===== */
 .stack-footer {
-  padding: 12px;
-  height: 15%;
-  text-align: center;
+  position: relative; /* Necesario para montar la cinta justo en el borde superior del pie */
+  flex-shrink: 0;
+  padding: 20px 16px 14px; /* Un pelín más de aire arriba para que la cinta no tape la píldora */
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background-color: #869a8b;
-    background-image:
-        radial-gradient(
-            circle,
-            rgba(255, 253, 247, 0.35) 4px,
-            transparent 5.5px
-        ),
-        radial-gradient(
-            circle,
-            rgba(255, 253, 247, 0.35) 4px,
-            transparent 5.5px
-        );
-    background-size: 40px 40px;
-    background-position:
-        0 0,
-        20px 20px;
-  border-top: 2px solid var(--cocoa-dark);
+  background-image:
+    radial-gradient(circle, rgba(255, 253, 247, 0.35) 4px, transparent 5.5px),
+    radial-gradient(circle, rgba(255, 253, 247, 0.35) 4px, transparent 5.5px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
 }
 
 .stack-footer-pill {
+  top: 10px;
   display: inline-block;
   padding: 6px 18px;
   background-color: var(--cream-bg);
@@ -279,5 +421,34 @@
     border-radius: 20px 20px;
     border: 2px dashed var(--cocoa-light);
     pointer-events: none;
+}
+
+/* Collage inferior en la columna derecha (cintas de lunares + encaje + conejito) */
+.stack-bunny-collage {
+  position: relative;
+  display: block;
+  width: calc(100% + 15px); /* Compensa el padding derecho de .stack-inner-card para llegar al borde punteado */
+  max-width: none;
+  height: auto;             /* Mantiene al conejito en su proporción exacta sin deformarlo */
+  margin-top: auto;         /* Lo empuja hasta el fondo de la columna derecha */
+  margin-left: 0; 
+  border-radius: 0 0 15px 0;
+  pointer-events: none;
+  border-radius:0px 0px 50px 0px;
+  left: -20px;
+}
+
+.stack-footer-lace {
+  position: absolute;
+  top: -20px; /* La sube justo encima de la línea donde empieza el pie de puntitos */
+  left: 0;
+  width: 100%;
+  height: 60px; /* Ajusta el alto si quieres la cinta un poco más delgada o más ancha */
+  background-image: url("../assets/stack_decoracion_2.png");
+  background-repeat: repeat-x;
+  background-size: auto 185%; /* Hace zoom para recortar el espacio transparente de arriba y abajo */
+  background-position: center;
+  pointer-events: none;
+  z-index: 3;
 }
 
