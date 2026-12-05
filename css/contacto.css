@@ -1,0 +1,667 @@
+.contacto-page {
+  /* Paleta lavanda pastel (#f0e9f4) + crema + ciruela suave */
+  --lav-base: #f0e9f4;
+  --lav-soft: #f8f4fb;
+  --lav-accent: #d8c8e4;
+  --lav-mid: #a691b8;
+  --lav-dark: #6d597a;
+  --cream-bg: #fffdf7;
+
+  --plaid-pattern:
+    linear-gradient(90deg,
+      transparent 15%,
+      rgba(216, 200, 228, 0.28) 20%,
+      rgba(216, 200, 228, 0.28) 45%,
+      transparent 50%
+    ),
+    linear-gradient(90deg,
+      transparent 72%,
+      rgba(166, 145, 184, 0.25) 75%,
+      rgba(166, 145, 184, 0.25) 78%,
+      transparent 81%
+    ),
+    linear-gradient(180deg,
+      transparent 15%,
+      rgba(216, 200, 228, 0.28) 20%,
+      rgba(216, 200, 228, 0.28) 45%,
+      transparent 50%
+    ),
+    linear-gradient(180deg,
+      transparent 72%,
+      rgba(166, 145, 184, 0.25) 75%,
+      rgba(166, 145, 184, 0.25) 78%,
+      transparent 81%
+    );
+  --plaid-size: 56px 56px;
+
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  font-family: 'Quicksand', sans-serif;
+  color: var(--lav-dark);
+  background-image: var(--plaid-pattern);
+  background-size: var(--plaid-size);
+  border-radius: 24px;
+  border: 2px solid var(--lav-dark);
+  position: relative;
+}
+
+.contacto-page::before {
+    content: "";
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    right: 13px;
+    bottom: 13px;
+    border-radius: 20px;
+    border: 2px dashed var(--lav-mid);
+    pointer-events: none;
+}
+
+/* Columna central del lomo */
+.book-notch {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  border-left: 2px solid var(--lav-dark);
+  border-right: 2px solid var(--lav-dark);
+  /* Sombra interior tipo canaleta para darle profundidad al doblez y a la costura */
+  background: linear-gradient(
+    to right,
+    rgba(109, 89, 122, 0.14) 0%,
+    rgba(255, 253, 247, 0.25) 25%,
+    rgba(109, 89, 122, 0.26) 50%,
+    rgba(255, 253, 247, 0.25) 75%,
+    rgba(109, 89, 122, 0.14) 100%
+  );
+  box-shadow: inset 0 0 8px rgba(109, 89, 122, 0.2); /* Profundidad extra en los bordes */
+  pointer-events: none;
+}
+
+/* Muesca superior limpia (sin box-shadow) */
+.book-notch::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  height: 10px;
+  background-color: #FFF6F1;
+  border-bottom: 2px solid var(--lav-dark);
+  border-left: 2px solid var(--lav-dark);
+  border-right: 2px solid var(--lav-dark);
+  border-radius: 0 0 50% 50% / 0 40% 100% 100%;
+}
+
+.book-notch::after {
+  content: "";
+  position: absolute;
+  bottom: -2.5px; /* Baja 2px extra para cubrir por completo el borde de .contacto-page */
+  left: -2px;
+  right: -2px;
+  height: 10px; /* Subimos 2px la altura para que la curva quede igual de alta */
+  background-color: #FFF6F1;
+  border-top: 2px solid var(--lav-dark);
+  border-left: 2px solid var(--lav-dark);
+  border-right: 2px solid var(--lav-dark);
+  border-radius: 50% 50% 0 0 / 100% 100% 40% 0;
+  box-shadow: 0 -3px 4px rgba(109, 89, 122, 0.12);
+}
+
+/* Bolsillo inferior con patrón de cuadritos (gingham) */
+.diary-pocket {
+    height: 100%;
+    width: 360px;
+    left: 0px;
+    position: absolute;
+    background-color: var(--cream-bg);
+    background-image: var(--plaid-pattern);
+    background-size: var(--plaid-size);
+    border-radius: 24px 0px 0px 24px;
+    box-shadow: 1px 0px 3px rgba(21, 20, 21, 0.55);
+    border-right: 2px solid var(--lav-dark);
+    z-index: 2;
+}
+
+.diary-pocket::before {
+    content: "";
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    right: 13px;
+    bottom: 13px;
+    border-radius: 24px 7px 0px 24px;
+    border: 2px dashed var(--lav-mid);
+    pointer-events: none;
+}
+
+/* Tarjetita blanca asomándose del bolsillo */
+.memo-card {
+    position: relative;
+    width: 75%;
+    margin: 0 auto;
+    top: 47px;
+    left: 12px;
+    background-color: var(--cream-bg);
+    border-top: 1.5px solid var(--lav-dark);
+    border-left: 1.5px solid var(--lav-dark);
+    border-right: 1.5px solid var(--lav-dark);
+    border-radius: 5px 5px 0 0;
+    padding: 14px;
+    box-shadow: 0 4px 10px rgba(109, 89, 122, 0.08);
+    z-index: 2;
+}
+
+.back-pague {
+  position: absolute;
+  width: 65%; /* Similar a .memo-card */
+  height: 60%; /* Ajusta según cuánto quieres que asome */
+  top: 42px;
+  left: 49px;
+  background-color: var(--lav-dark);
+  background-image:
+    radial-gradient(circle, var(--lav-base) 4px, transparent 5.5px),
+    radial-gradient(circle, var(--lav-base) 4px, transparent 5.5px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+  transform: rotate(-12deg);
+  border-radius: 5px;
+  z-index: 2; /* Detrás de .memo-card (que tiene 3) y de .pocket (que tiene 3 o 4) */
+}
+
+.memo-header {
+  border: 1.5px solid var(--lav-dark);
+  border-radius: 3px;
+  padding: 5px 10px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.92rem;
+  color: var(--lav-dark);
+  background-color: #f8f4fb;
+    background-image:
+        radial-gradient(circle, #f0e9f4 1px, transparent 2.8px),
+        radial-gradient(circle, #f0e9f4 1px, transparent 2.8px);
+    background-size: 6px 6px;
+    background-position:
+        0 0,
+        10px 10px;
+  margin-bottom: 10px;
+}
+
+.memo-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.memo-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--lav-dark);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.memo-link:hover {
+  background-color: var(--lav-soft);
+  transform: translateX(3px);
+}
+
+.memo-note {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--lav-dark);
+}
+
+.pocket {
+  position: absolute; /* Cambiado de relative a absolute */
+  bottom: 0;
+  left: 0;
+  width: 100%; /* Necesario porque al ser absolute pierde el ancho automático */
+  height: 57.5%;
+  background-color: var(--cream-bg);
+  background-image: var(--plaid-pattern);
+  background-size: var(--plaid-size);
+  border-radius: 0 0 0 24px; /* Opcional: para que respete la curva de la esquina inferior izquierda de .diary-pocket */
+  z-index: 3; /* Para que quede por encima de .memo-card si quieres dar el efecto de bolsillo */
+}
+
+.pocket::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 13px;
+  right: 13px;
+  bottom: 13px;
+  border-radius: 5px;
+  border-left: 2px dashed var(--lav-mid);
+  border-right: 2px dashed var(--lav-mid);
+  border-bottom: 2px dashed var(--lav-mid);
+  pointer-events: none;
+}
+
+.inside-pocket {
+  position: relative;
+  width: 102.5%;
+  top: 0;
+  left: -4.5px;
+  height: 16%;
+  background-color: var(--cream-bg);
+  background-image: var(--plaid-pattern);
+  background-size: var(--plaid-size);
+  border: 2px solid var(--lav-dark);
+  box-shadow: 1px 0px 3px rgba(21, 20, 21, 0.55);
+  border-radius: 9px 9px;
+  z-index: 4;
+}
+
+.inside-pocket::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  border-radius: 5px;
+  border-left: 2px dashed var(--lav-mid);
+  border-right: 2px dashed var(--lav-mid);
+  pointer-events: none;
+}
+
+/* Pasta exterior de la agenda abierta */
+.diary-cover {
+  position: relative;
+    margin: 21px;
+    width: 100%;
+    padding-bottom: 1px;
+    right: 0px;
+    border-radius: 10px;
+    box-sizing: border-box;
+    display: grid;
+    border: 2px solid var(--lav-dark);
+    border-right: 3px solid var(--lav-dark);
+    border-bottom: 7px solid var(--lav-dark);
+    background-color: #d8c8e4;
+    background-image:
+        radial-gradient(
+            circle,
+            #f8f4fb 4px,
+            transparent 5.5px
+        ),
+        radial-gradient(
+            circle,
+            #f8f4fb 4px,
+            transparent 5.5px
+        );
+    background-size: 40px 40px;
+    background-position:
+        0 0,
+        20px 20px;
+    grid-template-columns: 1.05fr 26px 1fr;;
+    box-shadow: 0 10px 26px rgba(109, 89, 122, 0.14);
+    z-index: 1;
+}
+
+/* ===== PÁGINA IZQUIERDA (BOLSILLO + MEMO) ===== */
+.diary-left {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  border-radius: 20px 0 0 20px;
+  overflow: hidden;
+}
+
+/* ===== LOMO CENTRAL + LISTÓN ===== */
+.diary-spine {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(166, 145, 184, 0.9) 50%,
+    transparent 100%
+  );
+}
+
+/* ===== PÁGINA DERECHA (HOJA DE DIARIO CON EFECTO DE VARIAS HOJAS) ===== */
+.diary-right {
+  display: flex;
+  position: relative;
+  right: 6px; /* Regresamos al valor original que ya tenías */
+  padding-bottom: 12px; /* Espacio abajo para que quepan las hojas sin chocar con la pasta */
+}
+
+.diary-page {
+  position: relative;
+  flex: 1;
+  background-color: var(--cream-bg);
+  border: 2px solid var(--lav-dark);
+  border-radius: 5px 10px 10px 3px;
+  padding-left: 80px;
+  padding-right: 80px;
+  display: flex;
+  flex-direction: column;
+  /* Hojas apiladas SOLO hacia abajo (X = 0px) */
+  box-shadow:
+    /* Hoja 2 */
+    2px 4px 0 -1px var(--cream-bg),
+    2px 4px 0 0.5px var(--lav-mid),
+    /* Hoja 3 */
+    3px 8px 0 -1px var(--cream-bg),
+    3px 8px 0 0.5px var(--lav-mid),
+    /* Hoja 4 (canto final más marcado) */
+    4px 12px 0 -1px #f3ecf8,
+    4px 12px 0 1px var(--lav-dark),
+    /* Sombra suave debajo del bloque */
+    8px 15px 10px rgba(109, 89, 122, 0.22);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 15px;
+  width: 100%; /* Para que mantenga todo el ancho disponible de las líneas */
+  margin: auto 0; /* Lo centra verticalmente en medio de .diary-page */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 29px,
+    rgba(216, 200, 228, 0.35) 29px,
+    rgba(216, 200, 228, 0.35) 30px
+  );
+}
+
+.diary-title-bar {
+  position: absolute;
+  width: fit-content; /* Se ajusta al ancho del texto */
+  margin: 0 auto;     /* Centra la pastilla horizontalmente */
+  text-align: center;
+  background-color: var(--lav-base);
+  border-radius: 50px;
+  padding: 5px 22px;
+  top: 90px;
+}
+
+.diary-title-bar h2 {
+  margin: 0px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.25rem;
+  color: var(--lav-dark);
+}
+
+.diary-intro {
+  margin: 0px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  text-align: left; /* Alineado a la izquierda */
+}
+
+/* Formulario */
+.diary-form {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 4px;
+  width: 90%;
+  margin: auto;
+}
+
+.diary-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.diary-field input,
+.diary-field textarea {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.9rem;
+  color: var(--lav-dark);
+  background-color: rgba(255, 253, 247, 0.9);
+  border: 2px solid var(--lav-accent);
+  border-radius: 10px;
+  padding: 8px 12px;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.15s ease;
+}
+
+.diary-field input:focus,
+.diary-field textarea:focus {
+  border-color: var(--lav-dark);
+  transform: translateY(-1px);
+}
+
+.diary-field input:hover, 
+.diary-field textarea:hover {
+  border-color: var(--lav-mid);
+  transform: translateY(-2px);
+}
+
+.diary-field textarea {
+  min-height: 75px;   /* Altura inicial */
+  max-height: 140px;  /* Tope máximo: de aquí no pasa aunque lo arrastren */
+  overflow-y: auto;   /* Muestra barra de desplazamiento adentro si hay mucho texto */
+  resize: vertical;
+}
+
+.diary-field textarea::-webkit-scrollbar {
+  width: 6px;
+}
+
+.diary-field textarea::-webkit-scrollbar-track {
+  background: var(--lav-soft);
+  border-radius: 10px;
+}
+
+.diary-field textarea::-webkit-scrollbar-thumb {
+  background: var(--lav-accent);
+  border-radius: 10px;
+}
+
+.diary-field textarea::-webkit-scrollbar-thumb:hover {
+  background: var(--lav-mid);
+}
+
+.diary-submit {
+  align-self: flex-end;
+  position: absolute;
+  margin: 50px 60px;
+  bottom: 0px;
+  left: 0px;
+  padding: 9px 22px;
+  background-color: var(--lav-mid);
+  color: var(--cream-bg);
+  border: 2px solid var(--lav-mid);
+  border-radius: 50px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(109, 89, 122, 0.3);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+  z-index: 14;
+}
+
+.diary-submit:hover {
+  border: var(--lav-dark);
+  background-color: var(--lav-dark);
+  box-shadow: 0 0px 0 rgba(109, 89, 122, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Moñito decorativo en la esquina superior izquierda de la tarjeta */
+.memo-bow {
+  position: absolute;
+  top: -40px;      /* Sube para morder el borde superior de .memo-card */
+  left: -60px;     /* Sale un poquito hacia la izquierda sobre .back-pague */
+  width: 150px;     /* Ajusta el tamaño según la proporción de tu imagen */
+  height: auto;
+  transform: rotate(-18deg); /* Inclinación igual a la referencia */
+  filter: drop-shadow(0 3px 4px rgba(109, 89, 122, 0.22)); /* Sombrita suave de sticker */
+  pointer-events: none;
+  z-index: 5;      /* Por encima de .memo-card y .back-pague */
+}
+
+/* Servilleta vertical de encaje asomándose junto al lomo */
+.diary-doily {
+  position: absolute;
+  top: 0px;
+  right: 8px;       /* Separación respecto al lomo central (.diary-spine) */
+  bottom: 0px;
+  height: 104%;
+  width: auto;      /* Mantiene la proporción alargada 2:5 sin deformarse */
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 1;       /* Queda por detrás de .diary-pocket (z-index: 2) si se llegan a tocar */
+}
+
+.diary-keychain {
+  position: absolute;
+  top: -50px;           /* Sube para que el broche enganche en el borde superior del libro */
+  left: -10px;
+  transform: translateX(-50%);
+  width: 140px;          /* Ajusta el ancho según qué tan grande quieras al conejito */
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 5px rgba(109, 89, 122, 0.25)); /* Sombrita suave sobre el lomo */
+  transform-origin: top center; /* Punto de pivote arriba para la animación */
+  animation: keychain-sway 4s ease-in-out infinite; /* Balanceo sutil opcional */
+  z-index: 12;
+}
+
+/* Animación suave de péndulo (opcional) */
+@keyframes keychain-sway {
+  0%, 100% {
+    transform: translateX(-50%) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateX(-50%) rotate(1.5deg);
+  }
+}
+
+.pocket-lace {
+  position: absolute;
+  top: 67px;          /* Se pega justo debajo del borde inferior de .inside-pocket */
+  left: 0;
+  width: 100%;
+  height: 87px;       /* ¡Aquí controlas qué tan alto lo quieres! Sube o baja este número */
+  background-image: url("../assets/servilleta_pocket_contacto.png");
+  background-repeat: repeat-x;   /* Lo repite a lo ancho sin estirarlo */
+  background-size: auto 100%;    /* Escala proporcionalmente a la altura que pusiste */
+  background-position: left top;
+  pointer-events: none;
+  border-right: 2px solid var(--lav-dark);
+  border-left: 2px solid var(--lav-dark);
+}
+
+.page-sparkles-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;       /* Se estira exacto a los 4 bordes de la hoja sin dejar huecos */
+  mix-blend-mode: multiply; /* Vuelve transparente el fondo blanco para que se vean las líneas de la hoja */
+  pointer-events: none;
+  z-index: 10;
+  border-radius: inherit;
+}
+
+/* ===== FILAS DE ANIMALITOS ANIMADOS ===== */
+.animals-row {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 11; /* Justo encima del marco de estrellitas (z-index: 10) */
+}
+
+/* Fila superior: los 7 de lado a lado sobre el título */
+.animals-top {
+  top: 22px;
+  left: 34px;
+  right: 34px;
+}
+
+/* Fila inferior: 4 animalitos alineados hacia la derecha (sin estorbar al botón) */
+.animals-bottom {
+  position: absolute;
+  bottom: 24px;
+  right: 30px;
+  width: 45%; /* Controla qué tan juntos o separados quedan los 4 */
+}
+
+.animal-sprite {
+  width: 53px; /* Ajusta el tamaño si los quieres más grandecitos o chiquitos */
+  height: auto;
+  /* Si aún tienen fondo blanco en lugar de PNG transparente, esta línea lo vuelve invisible: */
+  mix-blend-mode: multiply;
+  transform-origin: bottom center;
+}
+
+/* ===== 3 ANIMACIONES CON EL MISMO RITMO JUGUETÓN ===== */
+.anim-bob {
+  animation: animal-bob 2.5s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.anim-tilt {
+  animation: animal-tilt 2.6s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.anim-hop {
+  animation: animal-hop 2.7s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Doble rebotito suave (ya no flota en cámara lenta) */
+@keyframes animal-bob {
+  0%, 55%, 100% { transform: translateY(0px); }
+  68%           { transform: translateY(-6px); }
+  80%           { transform: translateY(-1px); }
+  90%           { transform: translateY(-4px); }
+}
+
+/* Doble meneo rápido de cabecita */
+@keyframes animal-tilt {
+  0%, 55%, 100% { transform: rotate(0deg); }
+  65%           { transform: rotate(-9deg); }
+  78%           { transform: rotate(9deg); }
+  88%           { transform: rotate(-4deg); }
+}
+
+/* Salto con aplastamiento (squash & stretch) */
+@keyframes animal-hop {
+  0%, 60%, 100% { transform: translateY(0) scale(1, 1); }
+  72%           { transform: translateY(-8px) scale(0.95, 1.06); }
+  85%           { transform: translateY(0) scale(1.05, 0.95); }
+}
+
+
+
+
+
+
+
+
+
+
