@@ -1,40 +1,85 @@
 <section class="stack-page">
   <div class="stack-frame">
-    <!-- Borde decorativo superior (sustituye la navbar que quitamos) -->
+    <!-- Borde decorativo superior -->
     <div class="stack-top-trim" aria-hidden="true">
       <div class="stack-top-scallops"></div>
       <div class="stack-top-lace"></div>
     </div>
+
     <!-- Contenedor principal de 2 columnas -->
     <div class="stack-inner-card">
-      <!-- IZQUIERDA: Lista de tecnologías (estilo "my links") -->
+      <!-- IZQUIERDA: Lista de herramientas por categoría -->
       <aside class="stack-list-col">
         <div class="stack-list-header">
           <span>=</span>
-          <h3>my stack</h3>
+          <h3>My Stack</h3>
           <span>=</span>
           <img src="../assets/mono_stack_liston.png" alt="" class="stack-header-bow" aria-hidden="true" />
         </div>
 
-        <div class="stack-buttons" role="tablist" aria-label="Tecnologías">
+        <div class="stack-buttons" role="tablist" aria-label="Herramientas del Stack">
+          <span class="stack-cat-label">Procesamiento y Datos</span>
           <button class="stack-pill active" type="button" data-tech="python">
             <span class="pill-icon">🐍</span>
             <span class="pill-name">Python</span>
           </button>
-
           <button class="stack-pill" type="button" data-tech="polars">
             <span class="pill-icon">🐻‍❄️</span>
             <span class="pill-name">Polars</span>
           </button>
-
-          <button class="stack-pill" type="button" data-tech="sql">
-            <span class="pill-icon">🗄️</span>
-            <span class="pill-name">SQL &amp; DuckDB</span>
+          <button class="stack-pill" type="button" data-tech="pyarrow">
+            <span class="pill-icon">🏹</span>
+            <span class="pill-name">PyArrow</span>
+          </button>
+          <button class="stack-pill" type="button" data-tech="duckdb">
+            <span class="pill-icon">🦆</span>
+            <span class="pill-name">DuckDB</span>
+          </button>
+          <button class="stack-pill" type="button" data-tech="pandas_numpy">
+            <span class="pill-icon">🐼</span>
+            <span class="pill-name">Pandas y NumPy</span>
           </button>
 
+          <span class="stack-cat-label">Calidad, Validación y Config</span>
+          <button class="stack-pill" type="button" data-tech="pydantic">
+            <span class="pill-icon">🛡️</span>
+            <span class="pill-name">Pydantic</span>
+          </button>
+          <button class="stack-pill" type="button" data-tech="pandera">
+            <span class="pill-icon">📐</span>
+            <span class="pill-name">Pandera</span>
+          </button>
+          <button class="stack-pill" type="button" data-tech="yaml_toml">
+            <span class="pill-icon">📝</span>
+            <span class="pill-name">YAML y TOML</span>
+          </button>
+
+          <span class="stack-cat-label">Machine Learning</span>
+          <button class="stack-pill" type="button" data-tech="sklearn">
+            <span class="pill-icon">🧪</span>
+            <span class="pill-name">Scikit-learn</span>
+          </button>
+          <button class="stack-pill" type="button" data-tech="xgboost">
+            <span class="pill-icon">⚡</span>
+            <span class="pill-name">XGBoost</span>
+          </button>
+
+          <span class="stack-cat-label">Orquestación, Infra y Viz</span>
           <button class="stack-pill" type="button" data-tech="docker">
             <span class="pill-icon">🐳</span>
             <span class="pill-name">Docker</span>
+          </button>
+          <button class="stack-pill" type="button" data-tech="hydra_prefect_ray">
+            <span class="pill-icon">⚙️</span>
+            <span class="pill-name">Hydra, Prefect y Ray</span>
+          </button>
+          <button class="stack-pill" type="button" data-tech="streamlit_plotly">
+            <span class="pill-icon">📊</span>
+            <span class="pill-name">Streamlit y Plotly</span>
+          </button>
+          <button class="stack-pill" type="button" data-tech="postgresql">
+            <span class="pill-icon">🐘</span>
+            <span class="pill-name">PostgreSQL</span>
           </button>
         </div>
 
@@ -43,36 +88,45 @@
         </div>
       </aside>
 
-      <!-- DERECHA: Descripción dinámica (estilo "welcome!") -->
+      <!-- DERECHA: Descripción dinámica + Filosofía técnica -->
       <article class="stack-detail-col" id="stack-detail">
-        <header class="detail-banner">
-          <h2 id="stack-title">Python</h2>
-          <p id="stack-sub">lenguaje principal • automatización y datos</p>
-        </header>
+  <header class="detail-banner">
+    <h2 id="stack-title">🐍 Python</h2>
+    <p id="stack-sub">Procesamiento y Datos</p>
+  </header>
 
-        <div class="detail-divider" aria-hidden="true"></div>
+  <div class="detail-divider" aria-hidden="true"></div>
 
-        <div class="detail-block">
-          <p id="stack-desc">
-            <span class="detail-tag">✿</span>
-            Mi herramienta base para ingeniería de datos, scripts de automatización y análisis exploratorio con tipado explícito.
-          </p>
-        </div>
+  <!-- Píldora fija arriba (no hace scroll) -->
+  <div class="detail-cat-wrap">
+    <span class="detail-cat-pill" id="stack-cat">lenguaje principal</span>
+  </div>
 
-        <div class="detail-divider detail-divider--flip" aria-hidden="true"></div>
+  <!-- Área única de scroll compartida -->
+  <div class="detail-scroll-area">
+    <div class="detail-block">
+      <p id="stack-desc">
+        <span class="detail-tag">✿</span>
+        Mi lenguaje principal para ingeniería de datos, automatización de flujos ETL, procesamiento científico y desarrollo de herramientas analíticas modulares. Me enfoco en escribir código limpio, desacoplado y con anotaciones de tipo explícitas que faciliten el mantenimiento, las pruebas y la escalabilidad de cada módulo.
+      </p>
+    </div>
 
-        <div class="detail-block">
-          <p id="stack-usage">
-            <strong>En mis proyectos:</strong> Lo uso para construir pipelines modulares, validar esquemas con Pydantic y orquestar flujos de ingesta.
-          </p>
-        </div>
-        <img
-          src="../assets/servilletas_conejito_stack.png"
-          alt=""
-          class="stack-bunny-collage"
-          aria-hidden="true"
-        />
-      </article>
+    <div class="detail-divider detail-divider--flip" aria-hidden="true"></div>
+
+    <div class="detail-block">
+      <p id="stack-usage">
+        <strong>En mis proyectos:</strong> Funciona como la columna vertebral de Modern Data Pipeline, Auto Insight Dual Analysis Tool y Data Alchemist. Lo utilizo para orquestar desde la lectura adaptativa de archivos masivos y la validación de contratos de datos hasta la limpieza estadística, la serialización de reportes y la exposición de interfaces interactivas.
+      </p>
+    </div>
+  </div>
+
+  <img
+    src="../assets/servilletas_conejito_stack.png"
+    alt=""
+    class="stack-bunny-collage"
+    aria-hidden="true"
+  />
+</article>
     </div>
 
     <!-- Pie con puntitos -->

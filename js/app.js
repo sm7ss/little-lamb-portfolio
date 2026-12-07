@@ -172,32 +172,118 @@ document.addEventListener("click", (e) => {
   document.getElementById("proj-text-b").textContent = data.textB;
 });
 
-//AQUI VA STACK
-// Datos de cada tecnología para la sección Stack
 const stackData = {
   python: {
+    emoji: '🐍',
     title: 'Python',
-    sub: 'lenguaje principal • automatización y datos',
-    desc: 'Mi herramienta base para ingeniería de datos, scripts de automatización y análisis exploratorio con tipado explícito.',
-    usage: 'Lo uso para construir pipelines modulares, validar esquemas con Pydantic y orquestar flujos de ingesta.'
+    sub: 'Procesamiento y Datos',
+    role: 'lenguaje principal',
+    desc: 'Mi lenguaje principal para ingeniería de datos, automatización de flujos ETL, procesamiento científico y desarrollo de herramientas analíticas modulares. Me enfoco en escribir código limpio, desacoplado y con anotaciones de tipo explícitas que faciliten el mantenimiento, las pruebas y la escalabilidad de cada módulo.',
+    usage: 'Funciona como la columna vertebral de Modern Data Pipeline, Auto Insight Dual Analysis Tool y Data Alchemist. Lo utilizo para orquestar desde la lectura adaptativa de archivos masivos y la validación de contratos de datos hasta la limpieza estadística, la serialización de reportes y la exposición de interfaces interactivas.'
   },
   polars: {
+    emoji: '🐻‍❄️',
     title: 'Polars',
-    sub: 'dataframes de alto rendimiento',
-    desc: 'Mi librería favorita para transformar grandes volúmenes de datos de forma rápida y eficiente usando LazyFrames.',
-    usage: 'Lo aplico en proyectos de limpieza de datos, feature engineering y análisis exploratorio pesado.'
+    sub: 'Procesamiento y Datos',
+    role: 'dataframes de alto rendimiento',
+    desc: 'Motor de DataFrames columnar escrito en Rust que permite ejecutar transformaciones complejas en paralelo aprovechando todos los núcleos disponibles. Sus modos eager, lazy con optimización de plan lógico y streaming por lotes lo hacen ideal para mover grandes volúmenes sin saturar la memoria RAM.',
+    usage: 'En Modern Data Pipeline fue clave para procesar 244 millones de filas en entorno local reduciendo un 30% el tiempo de ejecución y un 45% el pico de memoria frente al baseline. También impulsa todo el motor de filtros dinámicos en Auto Insight y las reglas de limpieza y preprocesamiento en Data Alchemist.'
   },
-  sql: {
-    title: 'SQL & DuckDB',
-    sub: 'consultas analíticas y modelado',
-    desc: 'Consultas analíticas avanzadas con CTEs encadenados y funciones de ventana directamente sobre archivos locales o bases de datos.',
-    usage: 'Lo uso para métricas de negocio, agregaciones complejas y exploración rápida de datasets en Parquet/CSV.'
+  pyarrow: {
+    emoji: '🏹',
+    title: 'PyArrow',
+    sub: 'Procesamiento y Datos',
+    role: 'memoria y serialización',
+    desc: 'Capa de intercambio columnar en memoria con lectura zero-copy que permite inspeccionar esquemas, tipos de datos y metadatos físicos de archivos Parquet y CSV sin necesidad de cargar el dataset completo en RAM, evitando cuellos de botella desde la fase de ingesta.',
+    usage: 'Lo integro junto con psutil dentro del motor de decisión de Modern Data Pipeline y en Memory-Aware Data Loader para estimar con precisión la huella de memoria real antes de abrir un archivo, eligiendo automáticamente entre carga directa, lazy o streaming para prevenir apagones.'
+  },
+  duckdb: {
+    emoji: '🦆',
+    title: 'DuckDB',
+    sub: 'Procesamiento y Datos',
+    role: 'motor analítico local',
+    desc: 'Base de datos analítica embebida (OLAP) diseñada para ejecutar consultas SQL complejas, agregaciones multidimensionales, joins pesados y funciones de ventana a altísima velocidad directamente sobre archivos locales o tablas externas sin requerir infraestructura de servidor.',
+    usage: 'Lo integro como capa analítica local-first en Modern Data Pipeline para consultar y auditar millones de registros ya procesados o conectados con PostgreSQL, permitiendo obtener métricas agregadas y validaciones de negocio al instante desde un entorno ligero.'
+  },
+  pandas_numpy: {
+    emoji: '🐼',
+    title: 'Pandas y NumPy',
+    sub: 'Procesamiento y Datos',
+    role: 'cálculo y compatibilidad',
+    desc: 'Librerías fundamentales del ecosistema científico de Python para manipulación tabular clásica, álgebra lineal, operaciones matriciales vectorizadas y puente de compatibilidad con herramientas estadísticas y de visualización.',
+    usage: 'Aunque priorizo Polars para la carga pesada, utilizo Pandas y NumPy como capa de interoperabilidad cuando necesito conectar DataFrames ya depurados con estimadores de Scikit-learn, cálculos numéricos específicos o componentes gráficos que requieren arreglos nativos.'
+  },
+  pydantic: {
+    emoji: '🛡️',
+    title: 'Pydantic',
+    sub: 'Calidad, Validación y Config',
+    role: 'tipado estricto',
+    desc: 'Framework de validación de datos y parsing de configuraciones basado en anotaciones de tipo estrictas en tiempo de ejecución. Permite definir contratos claros, valores por defecto, restricciones de rango y mensajes de error legibles antes de que corra cualquier lógica de negocio.',
+    usage: 'Valido absolutamente todos los archivos de configuración YAML y TOML al arrancar mis pipelines (rutas, umbrales de memoria, reglas de nulos y parámetros de EDA), garantizando que cualquier parámetro mal definido se detecte en milisegundos antes de procesar un solo dato.'
+  },
+  pandera: {
+    emoji: '📐',
+    title: 'Pandera',
+    sub: 'Calidad, Validación y Config',
+    role: 'contratos de datos',
+    desc: 'Librería especializada en validación estadística y estructural de DataFrames que permite verificar tipos de columnas, nulabilidad, unicidad, rangos esperados y reglas personalizadas para frenar el data drift en plena ejecución.',
+    usage: 'Lo implemento en Modern Data Pipeline como aduana de calidad obligatoria entre la etapa de transformación en Polars y la ingesta hacia PostgreSQL, asegurando que ningún lote corrupto o fuera de esquema contamine la base de datos destino.'
+  },
+  yaml_toml: {
+    emoji: '📝',
+    title: 'YAML y TOML',
+    sub: 'Calidad, Validación y Config',
+    role: 'flujos declarativos',
+    desc: 'Formatos de configuración declarativa legibles por humanos que permiten desacoplar por completo las reglas del pipeline, parámetros de limpieza y rutas de entorno respecto al código fuente en Python.',
+    usage: 'En Data Alchemist y Modern Data Pipeline uso archivos YAML/TOML para controlar estrategias de imputación de nulos, renombrado de columnas, límites de memoria y modos de ejecución, logrando que cada experimento sea 100% reproducible y fácil de auditar.'
+  },
+  sklearn: {
+    emoji: '🧪',
+    title: 'Scikit-learn',
+    sub: 'Machine Learning',
+    role: 'preprocesamiento y modelado',
+    desc: 'Suite estándar de Machine Learning en Python para construir flujos reproducibles de preprocesamiento estadístico, escalado de variables numéricas, codificación de categorías, selección de características y entrenamiento de modelos supervisados.',
+    usage: 'Forma parte del núcleo de Data Alchemist para transformar variables tras el diagnóstico de EDA, manejar valores atípicos y dejar los datasets limpios, balanceados y estructurados listos para entrenamiento y evaluación de modelos.'
+  },
+  xgboost: {
+    emoji: '⚡',
+    title: 'XGBoost',
+    sub: 'Machine Learning',
+    role: 'gradient boosting tabular',
+    desc: 'Implementación altamente optimizada de Gradient Boosted Decision Trees diseñada para ofrecer velocidad de entrenamiento, manejo nativo de valores faltantes y gran capacidad predictiva sobre datos tabulares estructurados.',
+    usage: 'Lo empleo en flujos de modelado predictivo tabular sobre datasets que previamente pasaron por mis etapas de limpieza jerárquica, validación de esquemas y transformación de características con Polars y Scikit-learn.'
   },
   docker: {
+    emoji: '🐳',
     title: 'Docker',
-    sub: 'contenedores e infraestructura reproducible',
-    desc: 'Empaquetado de entornos y servicios para que todo corra igual en cualquier máquina sin peleas de dependencias.',
-    usage: 'Levanto stacks completos con docker-compose incluyendo bases de datos, streaming y herramientas de observabilidad.'
+    sub: 'Orquestación, Infra y Viz',
+    role: 'contenedores reproducibles',
+    desc: 'Plataforma de contenerización que empaqueta aplicaciones, dependencias y servicios de datos en entornos aislados e idénticos, eliminando problemas de compatibilidad entre desarrollo local y despliegue.',
+    usage: 'Levanto la arquitectura completa de Modern Data Pipeline mediante Docker Compose, orquestando en contenedores separados el motor ETL en Python/Polars, la base relacional PostgreSQL con volúmenes persistentes y la capa de consulta analítica.'
+  },
+  hydra_prefect_ray: {
+    emoji: '⚙️',
+    title: 'Hydra, Prefect y Ray',
+    sub: 'Orquestación, Infra y Viz',
+    role: 'escala y flujos',
+    desc: 'Conjunto de herramientas para gestionar configuraciones jerárquicas dinámicas (Hydra), orquestar flujos de trabajo con observabilidad y reintentos (Prefect) y distribuir cómputo paralelo cuando los datos crecen (Ray).',
+    usage: 'En Adaptive Data Pipeline utilizo Ray para escalar dinámicamente la carga cuando el volumen rebasa la capacidad cómoda de un solo nodo, mientras Hydra y Prefect permiten modularizar parámetros y coordinar etapas complejas sin fricción.'
+  },
+  streamlit_plotly: {
+    emoji: '📊',
+    title: 'Streamlit y Plotly',
+    sub: 'Orquestación, Infra y Viz',
+    role: 'exploración visual',
+    desc: 'Combinación ágil para construir aplicaciones web analíticas en Python con controles reactivos, filtros dinámicos por tipo de columna y visualizaciones interactivas exportables a HTML autónomo.',
+    usage: 'Con ellos construí la interfaz interactiva de Auto Insight Dual Analysis Tool, permitiendo cargar cualquier CSV, explorar distribuciones y correlaciones en tiempo real, aplicar agrupaciones al vuelo y descargar reportes completos sin tocar código.'
+  },
+  postgresql: {
+    emoji: '🐘',
+    title: 'PostgreSQL',
+    sub: 'Orquestación, Infra y Viz',
+    role: 'almacenamiento relacional',
+    desc: 'Sistema gestor de bases de datos relacionales robusto con soporte ACID, indexación avanzada y modelado estructurado para persistir información confiable lista para consumo analítico o aplicaciones.',
+    usage: 'Funciona como repositorio final de ingesta dentro de los contenedores de Modern Data Pipeline, recibiendo únicamente lotes que superaron los contratos de calidad de Pandera para su posterior consulta.'
   }
 };
 
@@ -213,8 +299,9 @@ mainCanvas.addEventListener('click', (e) => {
   const tech = stackData[pill.dataset.tech];
   if (!tech) return;
 
-  document.getElementById('stack-title').textContent = tech.title;
+  document.getElementById('stack-title').textContent = `${tech.emoji} ${tech.title}`;
   document.getElementById('stack-sub').textContent = tech.sub;
+  document.getElementById('stack-cat').textContent = tech.role;
   document.getElementById('stack-desc').innerHTML = `<span class="detail-tag">✿</span> ${tech.desc}`;
   document.getElementById('stack-usage').innerHTML = `<strong>En mis proyectos:</strong> ${tech.usage}`;
 });
