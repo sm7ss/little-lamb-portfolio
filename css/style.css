@@ -230,4 +230,85 @@ body {
   background-color: #f0e9f4; /* Lila pastel muy suave */
 }
 
+/* Por defecto (en computadora) el aviso móvil está oculto */
+.mobile-notice {
+  display: none;
+}
 
+/* Cuando la pantalla mide menos de 920px de ancho (móviles, tablets verticales o ventanas muy angostas) */
+@media (max-width: 1600px), (max-height: 820px) {
+  /* Oculta tu contenedor principal del portafolio (ajusta la clase si tu wrapper principal se llama distinto) */
+  .app-shell,
+  .portfolio-wrapper,
+  body > *:not(.mobile-notice):not(script) {
+    display: none !important;
+  }
+
+  .mobile-notice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+    box-sizing: border-box;
+    background-color: #f4e8e3;
+    background-image: radial-gradient(#fffdf7 2px, transparent 2px);
+    background-size: 18px 18px;
+    font-family: 'Quicksand', sans-serif;
+    color: #7d5a58;
+  }
+
+  .mobile-notice-card {
+    max-width: 360px;
+    width: 100%;
+    padding: 28px 24px;
+    text-align: center;
+    background-color: #fffdf7;
+    border: 3px solid #7d5a58;
+    border-radius: 24px;
+    box-shadow: 0 10px 24px rgba(125, 90, 88, 0.16);
+    position: relative;
+  }
+
+  .mobile-notice-card::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 2px dashed #e5b8b4;
+    border-radius: 18px;
+    pointer-events: none;
+  }
+
+  .mobile-notice-icon {
+    display: block;
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+  }
+
+  .mobile-notice-card h2 {
+    margin: 0 0 10px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.4rem;
+    color: #7d5a58;
+  }
+
+  .mobile-notice-badge {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background-color: #f4d9d6;
+    border: 2px solid #9c7973;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #7d5a58;
+  }
+
+  .mobile-notice-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #9c7973;
+  }
+}

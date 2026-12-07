@@ -676,7 +676,7 @@
 }
 
 .storybook-card-inner {
-  padding-top: 17px;
+  padding-top: 4px;
   max-width: 56%; /* Deja libre el espacio del conejito y la etiqueta derecha */
 }
 
@@ -696,8 +696,72 @@
   color: #4A352F;
 }
 
+/* ===== SCROLL DISCRETO SOLO EN EL TEXTO DE INICIO (PÁGINA IZQUIERDA) ===== */
+.pochette-sheet-box {
+  min-height: 0;
+}
 
+.sheet-left {
+  min-height: 0;
+  overflow: hidden;
+}
 
+.sheet-left .page-workarea.inicio-left-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  box-sizing: border-box;
+  /* Deja libre el encaje superior (50px) y los adornos/conejitos inferiores (145px) */
+  padding: 50px 18px 145px 30px;
+}
+
+/* Barrita de scroll sutil en tono terracota/durazno suave */
+.sheet-left .page-workarea.inicio-left-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sheet-left .page-workarea.inicio-left-content::-webkit-scrollbar-track {
+  background: transparent;
+  margin-top: 46px;     /* Empieza debajo del encaje superior */
+  margin-bottom: 135px; /* Termina encima de los adornos de abajo */
+}
+
+.sheet-left .page-workarea.inicio-left-content::-webkit-scrollbar-thumb {
+  background-color: rgba(182, 139, 120, 0.45);
+  border-radius: 999px;
+}
+
+.sheet-left .page-workarea.inicio-left-content::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(138, 107, 94, 0.7);
+}
+
+/* 1. Baja el z-index de "Dato curioso" dentro de la hoja izquierda y sube el de los adornos */
+.sheet-left .right-storybook-card {
+  position: relative;
+  z-index: 1;
+}
+
+.sheet-left .workarea-footer-deco {
+  z-index: 5;
+}
+
+.sheet-left .bottom-bunny-strip {
+  z-index: 6;
+}
+
+/* 2. Recorta el contenedor de scroll antes de llegar a la zona de adornos inferiores */
+.sheet-left .page-workarea.inicio-left-content {
+  height: calc(100% - 140px); /* Termina justo arriba de los botones y conejitos */
+  margin-top: 44px;           /* Empieza justo debajo del encaje superior */
+  padding: 6px 18px 16px 30px;
+  overflow-y: auto;
+}
+
+/* Ajusta la pista del scrollbar al nuevo alto recortado */
+.sheet-left .page-workarea.inicio-left-content::-webkit-scrollbar-track {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
 
 
 
