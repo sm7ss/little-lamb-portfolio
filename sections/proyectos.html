@@ -62,16 +62,18 @@
       <!-- Banner rayado del proyecto activo -->
       <div class="cafe-hero-banner">
         <div class="hero-info">
-          <h3 class="hero-title">{ Nombre del Proyecto }</h3>
-          <p class="hero-subtitle">Descripción cortita de una línea sobre qué resuelve este proyecto.</p>
+          <h3 class="hero-title" id="proj-title">Modern Data Pipeline</h3>
+          <p class="hero-subtitle" id="proj-subtitle">
+            Pipeline ETL local-first que procesa desde 1M hasta 244M de filas eligiendo automáticamente la estrategia de carga según la RAM disponible.
+          </p>
           <div class="hero-pills">
-            <span class="pill pill-light">status: LIVE</span>
-            <span class="pill pill-cocoa">stack: Python • Polars • Docker</span>
+            <span class="pill pill-light" id="proj-status">status: LIVE</span>
+            <span class="pill pill-cocoa" id="proj-stack">stack: Python • Polars • DuckDB • Docker • Pydantic • Pandera</span>
           </div>
         </div>
 
         <div class="hero-circle" aria-hidden="true">
-          <span>🐑</span>
+          <span id="proj-emoji">🏭</span>
         </div>
       </div>
 
@@ -80,24 +82,26 @@
         <!-- Columna izquierda: 2 mini tarjetas + 3 botones divididos -->
         <aside class="bento-col-left">
           <div class="mini-card">
-            <span class="mini-label">Métrica 1</span>
-            <strong>99.8%</strong>
+            <span class="mini-label" id="proj-m1-label">-30% tiempo</span>
+            <strong id="proj-m1-val">11:28 vs 15:00m</strong>
           </div>
           <div class="mini-card">
-            <span class="mini-label">Métrica 2</span>
-            <strong>-45% tiempo</strong>
+            <span class="mini-label" id="proj-m2-label">-45% memoria</span>
+            <strong id="proj-m2-val">521 vs 951 MB</strong>
           </div>
 
+          <div class="border"></div>
+
           <div class="split-buttons">
-            <a href="#" class="split-btn" target="_blank" rel="noopener">
+            <a href="https://github.com/sm7ss/modern-data-pipeline" id="proj-btn-github" class="split-btn" target="_blank" rel="noopener">
               <span class="split-icon">💻</span>
               <span class="split-label">GitHub</span>
             </a>
-            <a href="#" class="split-btn" target="_blank" rel="noopener">
+            <a href="https://github.com/sm7ss/modern-data-pipeline#-key-achievements-real-metrics" id="proj-btn-demo" class="split-btn" target="_blank" rel="noopener">
               <span class="split-icon">✨</span>
-              <span class="split-label">Demo</span>
+              <span class="split-label" id="proj-btn-demo-text">Métricas</span>
             </a>
-            <a href="#" class="split-btn" target="_blank" rel="noopener">
+            <a href="https://github.com/sm7ss/modern-data-pipeline#-system-architecture" id="proj-btn-docs" class="split-btn" target="_blank" rel="noopener">
               <span class="split-icon">📄</span>
               <span class="split-label">Docs</span>
             </a>
@@ -108,29 +112,33 @@
         <div class="bento-col-mid">
           <div class="bento-heading">
             <span class="badge-letter">A</span>
-            <h4>El Reto</h4>
-            <span class="heading-sub">contexto</span>
+            <h4 id="proj-heading-a">El Reto</h4>
+            <span class="heading-sub" id="proj-sub-a">contexto</span>
           </div>
           <div class="bento-note">
-            <p>Aquí va un resumen claro del problema que resolviste, los datos que usaste y por qué era importante automatizarlo o analizarlo.</p>
+            <p id="proj-text-a">
+              Procesar 244 millones de filas en entorno 100% local con RAM limitada (8–9 GB disponibles de ~15 GB), manteniendo consistencia de esquemas y evitando colapsos o apagones por saturación de memoria.
+            </p>
           </div>
-          <div class="bento-media">
-            <span>Captura / Diagrama 1</span>
+          <div class="bento-media" id="proj-media-1">
+            <span>Flujo: Config → Decision Engine → Polars/Pandera → Postgres/DuckDB</span>
           </div>
         </div>
 
         <!-- Columna derecha: Imagen + Texto B -->
         <div class="bento-col-right">
-          <div class="bento-media">
-            <span>Captura / Diagrama 2</span>
+          <div class="bento-media" id="proj-media-2">
+            <span>Comparativa: 244M filas (-30% tiempo, -45% memoria)</span>
           </div>
           <div class="bento-heading">
             <span class="badge-letter">B</span>
-            <h4>Arquitectura</h4>
-            <span class="heading-sub">resultados</span>
+            <h4 id="proj-heading-b">Arquitectura</h4>
+            <span class="heading-sub" id="proj-sub-b">resultados</span>
           </div>
           <div class="bento-note">
-            <p>Explica brevemente cómo lo construiste, las herramientas clave y el impacto o aprendizaje principal del proyecto.</p>
+            <p id="proj-text-b">
+              Configuración tipada en YAML/TOML validada con Pydantic, estimación de memoria con metadatos PyArrow/psutil, motor de decisión (eager, lazy o streaming), validación de esquema con Pandera, ingesta a PostgreSQL y capa analítica con DuckDB en contenedores Docker.
+            </p>
           </div>
         </div>
       </div>
