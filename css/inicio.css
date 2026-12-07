@@ -368,7 +368,7 @@
   display: flex;
   align-items: flex-end;
   gap: 8px;
-  padding: 0 7px 15px 0;
+  padding: 0 7px 70px 0;
   position: relative;
   z-index: 3;
 }
@@ -625,3 +625,84 @@
   border-radius: 1px;
   box-shadow: 0 2px 5px rgba(74, 53, 47, 0.22);
 }
+
+/* =========================================
+   CONTENIDO DE INICIO (TEXTO EXACTO)
+   ========================================= */
+.sheet-left .page-workarea.inicio-left-content {
+  width: 100%;
+  height: 100%;
+  padding: 50px 25px 0px 30px; /* Deja libre el encaje arriba y los adornos/conejitos abajo */
+  display: flex;
+  flex-direction: column;
+  text-align: left;      /* Centra las líneas de texto */
+  gap: 10px;
+}
+
+.workarea-footer-deco {
+  position: absolute;
+  right: 7px;
+  bottom: 70px; /* Justo arriba de la tira de conejitos */
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.sheet-left .inicio-intro,
+.sheet-left .inicio-item,
+.sheet-left .inicio-funfact {
+  width: 100%;
+  max-width: 94%;
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.4;
+  color: #4A352F;
+}
+
+.sheet-left .inicio-intro strong,
+.sheet-left .inicio-item strong,
+.sheet-left .inicio-funfact strong {
+  color: #6b4e3d;
+  font-weight: 700;
+}
+
+/* Tarjeta superior derecha: Dato curioso sin encimarse con el conejito ni la etiqueta */
+.right-storybook-card {
+  position: relative;
+  z-index: 6;
+}
+
+.storybook-card-inner {
+  padding-top: 17px;
+  max-width: 56%; /* Deja libre el espacio del conejito y la etiqueta derecha */
+}
+
+.note-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #8c5e58;
+  letter-spacing: 0.1em;
+  margin-bottom: 3px;
+}
+
+.note-text {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: #4A352F;
+}
+
+
+
+
+
+
+
+
+
+
+
