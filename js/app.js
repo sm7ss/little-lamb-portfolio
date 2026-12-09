@@ -41,6 +41,20 @@ mainCanvas.addEventListener('click', (e) => {
   console.log('Proyecto seleccionado:', projectKey);
 });
 
+document.addEventListener("DOMContentLoaded", () => {
+  const navToggle = document.querySelector(".nav-toggle");
+  const navList = document.querySelector(".nav-list");
+
+  if (!navToggle || !navList) return;
+
+  navToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = navList.classList.toggle("is-open");
+    navToggle.classList.toggle("is-open", isOpen);
+    navToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+});
+
 const PROJECTS_DATA = {
   p1: {
     title: "Modern Data Pipeline",

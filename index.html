@@ -38,6 +38,28 @@
         <span class="profile-name">Sharon</span>
       </div>
 
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="nav-list"
+      >
+        <!-- Icono hamburguesa estilo cozy redondeado -->
+        <svg class="icon-menu-open" width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4.5 7.5H19.5" stroke="#4A352F" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M4.5 12H16.5" stroke="#9C7973" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M4.5 16.5H19.5" stroke="#4A352F" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="19.5" cy="12" r="1.5" fill="#E5B8B4"/>
+        </svg>
+
+        <!-- Icono de cerrar (X) cuando está abierto -->
+        <svg class="icon-menu-close" width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6.5 6.5L17.5 17.5M17.5 6.5L6.5 17.5" stroke="#4A352F" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+
       <nav class="nav-list" aria-label="Navegación principal">
         <button class="nav-item active" type="button" data-section="inicio">
           <img src="assets/icono_inico.png" alt="" class="nav-icon-img" aria-hidden="true" />
