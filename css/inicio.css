@@ -117,6 +117,7 @@
   box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.18);
   display: grid;
   grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
   overflow: hidden;
   position: relative;
 }
@@ -526,12 +527,18 @@
 }
 
 .deco-medallion-img {
-  display: block;
   width: 155px;
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 3px 5px rgba(110, 78, 66, 0.18));
   user-select: none;
+}
+
+.sheet-left {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
 }
 
 /* Patrón compartido para página izquierda y mitad de la derecha */
@@ -629,13 +636,19 @@
 /* =========================================
    CONTENIDO DE INICIO (TEXTO EXACTO)
    ========================================= */
+/* Caja de texto 100% fija: nunca empuja los adornos ni estira el cuaderno */
 .sheet-left .page-workarea.inicio-left-content {
-  width: 100%;
-  height: 100%;
-  padding: 50px 25px 0px 30px; /* Deja libre el encaje arriba y los adornos/conejitos abajo */
+  position: absolute;
+  top: 4px;     /* Empieza justo debajo del encaje superior */
+  bottom: 138px; /* Termina justo arriba de los botones y conejitos */
+  left: 65px;    /* Empieza justo a la derecha de .vintage-side-band (65px) */
+  right: 0;
+  height: auto;  /* Lo controlan top y bottom, así que es fijo */
+  margin: 0;
+  padding: 0px 18px 12px 24px;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  text-align: left;      /* Centra las líneas de texto */
   gap: 10px;
 }
 
@@ -762,6 +775,865 @@
   margin-top: 4px;
   margin-bottom: 4px;
 }
+
+
+
+
+
+
+
+
+/* =========================================
+   1. MONITOR MEDIANO / LAPTOP 16" (<= 1710px o alto <= 900px)
+   ========================================= */
+@media (max-width: 1710px), (max-height: 900px) {
+  .pochette-top-banner {
+    min-height: 155px;
+    padding: 0 54px 20px;
+    margin-bottom: -12px;
+  }
+
+  .banner-flowers-half {
+    width: 26%;
+  }
+
+  .banner-ribbon-tag {
+    top: 16.5%;
+    right: 24px;
+    font-size: 0.74rem;
+  }
+
+  .pochette-sheet-box {
+    margin: 18px 14px 12px;
+  }
+
+  .vintage-side-band {
+    width: 56px;
+  }
+
+  .motif-floral {
+    width: 56px;
+  }
+
+  .motif-bow {
+    width: 39px;
+  }
+
+  .top-lace-bar {
+    height: 38px;
+  }
+
+  /* Página izquierda */
+  .sheet-left .page-workarea.inicio-left-content {
+    height: 100%;
+    padding: 0px 16px 180px 20px;
+    gap: 8px;
+  }
+
+  .sheet-left .inicio-intro,
+  .sheet-left .inicio-item {
+    font-size: 0.87rem;
+    line-height: 1.4;
+  }
+
+  .storybook-card-inner {
+    max-width: 56%;
+  }
+
+  .note-text {
+    font-size: 0.79rem;
+  }
+
+  .workarea-footer-deco {
+    bottom: 68px;
+  }
+
+  .stitched-patch-img {
+    width: 150px;
+  }
+
+  .btn-flower-img {
+    top: 4px;
+    width: 42px;
+    right: -42px;
+  }
+
+  .btn-round-img {
+    width: 40px;
+    bottom: 20px;
+  }
+
+  /* Página derecha */
+  .napkin-patch {
+    top: 50px;
+    right: 50px;
+    width: 96px;
+  }
+
+  .deco-pocket-img {
+    position: relative;
+    width: 168px;
+    right: 10px;
+  }
+
+  .deco-small-tag-img {
+    position: relative;
+    width: 138px;
+    margin-bottom: -30px;
+    right: 10px;
+  }
+
+  .deco-medallion-img {
+    position: relative;
+    width: 130px;
+    bottom: 70px;
+  }
+
+  .band-right .fabric-tag {
+    bottom: 62px;
+    right: 54px;
+  }
+
+  .bottom-bunny-strip {
+    height: 44px;
+  }
+
+  .strip-bunny {
+    height: 35px;
+  }
+
+  .strip-clover {
+    height: 20px;
+  }
+}
+
+/* =========================================
+   2. LAPTOP ESTÁNDAR (<= 1400px o alto <= 760px)
+   ========================================= */
+@media (max-width: 1400px), (max-height: 760px) {
+  .pochette-top-banner {
+    min-height: 115px;
+    padding: 0 40px 14px;
+    margin-bottom: -8px;
+  }
+
+  .banner-flowers-half {
+    width: 23%;
+  }
+
+  .banner-kicker {
+    font-size: 0.68rem;
+  }
+
+  .banner-title {
+    font-size: 1.5rem;
+  }
+
+  .banner-subtitle {
+    font-size: 0.78rem;
+  }
+
+  .banner-ribbon-tag {
+    top: 15%;
+    right: 20px;
+    font-size: 0.7rem;
+    padding: 2px 10px;
+  }
+
+  .pochette-sheet-box {
+    margin: 10px 10px 8px;
+  }
+
+  .vintage-side-band {
+    width: 50px;
+  }
+
+  .motif-floral {
+    width: 50px;
+  }
+
+  .motif-bow {
+    width: 38px;
+  }
+
+  .fabric-tag {
+    width: 19px;
+    padding: 10px 0;
+    font-size: 0.56rem;
+  }
+
+  .tag-top {
+    top: 44px;
+    right: -16px;
+  }
+
+  .top-lace-bar {
+    height: 28px;
+  }
+
+  .sheet-left .page-workarea.inicio-left-content {
+  top: 0px;
+  bottom: 122px;
+  left: 56px; /* Ancho de .vintage-side-band en 1710px */
+  padding: 0px 10px 150px 20px;
+}
+
+  .sheet-left .inicio-intro,
+  .sheet-left .inicio-item {
+    font-size: 0.81rem;
+    line-height: 1.32;
+  }
+
+  .storybook-card-inner {
+    max-width: 64%;
+  }
+
+  .note-tag {
+    font-size: 0.75rem;
+  }
+
+  .note-text {
+    font-size: 0.72rem;
+    line-height: 1.28;
+  }
+
+  .workarea-footer-deco {
+    bottom: 55px;
+    right: 10px;
+  }
+
+  .stitched-patch-img {
+    width: 122px;
+  }
+
+  .deco-buttons {
+    width: 40px;
+    height: 92px;
+    left: 15px;
+  }
+
+  .btn-flower-img {
+    width: 36px;
+    right: -30px;
+  }
+
+  .btn-round-img {
+    width: 34px;
+    bottom: 16px;
+  }
+
+  /* Página derecha */
+  .right-napkin-img {
+    top: 15px;
+  }
+
+  .napkin-patch {
+    top: 45px;
+    right: 46px;
+    width: 78px;
+  }
+
+  .right-bottom-deco {
+    padding: 0 8px 0px 20px;
+  }
+
+  .deco-pocket-img {
+    width: 103px;
+  }
+
+  .deco-small-tag-img {
+    width: 110px;
+    margin-bottom: -30px;
+  }
+
+  .deco-medallion-img {
+    width: 105px;
+    bottom: 8px;
+  }
+
+  .band-right .fabric-tag {
+    bottom: 48px;
+    right: 44px;
+  }
+
+  .bottom-bunny-strip {
+    height: 42px;
+    padding-top: 4px;
+  }
+
+  .strip-bunny {
+    height: 30px;
+  }
+
+  .strip-clover {
+    height: 19px;
+  }
+}
+
+/* =========================================
+   3. LAPTOP CHICA / TABLET HORIZONTAL (<= 1100px o alto <= 650px)
+   ========================================= */
+@media (max-width: 1100px), (max-height: 650px) {
+  .pochette-sheet-box {
+    margin: 10px 28px;
+  }
+
+  .pochette-top-banner {
+    min-height: 97px;
+    padding: 0px 28px 10px;
+  }
+
+  .banner-flowers-half {
+    width: 20%;
+  }
+
+  .banner-kicker {
+    font-size: 0.62rem;
+  }
+
+  .banner-title {
+    font-size: 1.28rem;
+  }
+
+  .banner-subtitle {
+    font-size: 0.72rem;
+  }
+
+  .banner-ribbon-tag {
+    top: 14%;
+    right: 16px;
+    font-size: 0.65rem;
+    padding: 2px 8px;
+  }
+
+  .vintage-side-band {
+    width: 45px;
+  }
+
+  .motif-floral {
+    width: 38px;
+  }
+
+  .motif-bow {
+    width: 30px;
+  }
+
+  .fabric-tag {
+    width: 15px;
+    padding: 8px 0;
+    font-size: 0.45;
+  }
+
+  .fabric-tag.tag-right {
+    display: none;
+  }
+
+  .top-lace-bar {
+    height: 30px;
+  }
+
+  /* Página izquierda */
+  .sheet-left .page-workarea.inicio-left-content {
+    height: calc(100% - 88px);
+    padding: 0px 10px 60px 18px;
+    gap: 5px;
+  }
+
+  .sheet-left .inicio-intro,
+  .sheet-left .inicio-item {
+    font-size: 0.76rem;
+    line-height: 1.28;
+  }
+
+  .storybook-card-inner {
+    max-width: 60%;
+  }
+
+  .note-text {
+    font-size: 0.69rem;
+    line-height: 1.24;
+  }
+
+  .workarea-footer-deco {
+    bottom: 45px;
+    right: 15px;
+  }
+
+  .stitched-patch-img {
+    width: 120px;
+  }
+
+  .deco-buttons {
+    width: 28px;
+    height: 74px;
+  }
+
+  .btn-flower-img {
+    width: 35px;
+    right: -30px;
+    top: -13px;
+  }
+
+  .btn-round-img {
+    width: 30px;
+    bottom: 19px;
+    left: -10px;
+  }
+
+  /* Página derecha */
+  .right-napkin-img {
+    width: 98%;
+    top: 1px;
+    left: 5px;
+  }
+
+  .napkin-patch {
+    top: 40px;
+    right: 46px;
+    width: 70px;
+  }
+
+  .deco-pocket-img {
+    display: none;
+  }
+
+  .deco-small-tag-img {
+    width: 100px;
+    margin-bottom: -35px;
+    left: 5px;
+  }
+
+  .deco-medallion-img {
+    width: 92px;
+    bottom: -25px;
+  }
+
+  .bottom-bunny-strip {
+    height: 33px;
+    padding-top: 3px;
+  }
+
+  .strip-bunny {
+    height: 25px;
+  }
+
+  .strip-clover {
+    height: 16px;
+  }
+}
+
+/* =========================================
+   4. TABLET CON MENÚ HAMBURGUESA (550px – 850px)
+   Una sola hoja fija con efecto de hoja doblada a la derecha
+   ========================================= */
+@media (min-width: 550px) and (max-width: 850px) {
+  body {
+    height: 100dvh;
+    overflow: hidden;
+    padding: 14px;
+    align-items: stretch;
+  }
+
+  .dashboard-shell {
+    flex-direction: column;
+    max-width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .main-canvas {
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+    padding: 12px;
+    overflow: hidden;
+  }
+
+  .pochette-frame {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Banner superior */
+  .pochette-top-banner {
+    min-height: 95px;
+    padding: 5px 0 10px;
+    margin-bottom: -6px;
+    background-size: 105% auto;
+  }
+
+  .banner-flowers-half {
+    width: 28%;
+  }
+
+  .banner-title {
+    font-size: 1.5rem;
+  }
+
+  .banner-subtitle {
+    font-size: 0.82rem;
+  }
+
+  .banner-ribbon-tag {
+    top: 77px;
+    right: 10px;
+    font-size: 0.62rem;
+  }
+
+  /* Pliego de 1 sola columna con espacio para el doblez */
+  .pochette-sheet-box {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr);
+    margin: 10px;
+    padding-right: 14px;
+    padding-bottom: 8px;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  /* Oculta la página derecha */
+  .sheet-right {
+    display: none;
+  }
+
+  /* Página izquierda principal (encima del doblez) */
+  .sheet-page,
+  .sheet-left {
+    position: relative;
+    height: 100%;
+    min-height: 0;
+    z-index: 2;
+    border-bottom: none;
+    border-radius: 6px 2px 2px 6px;
+    box-shadow: 0 4px 10px rgba(74, 53, 47, 0.14);
+    overflow: hidden;
+  }
+
+  .vintage-side-band {
+    width: 48px;
+  }
+
+  .motif-floral {
+    width: 48px;
+  }
+
+  .motif-bow {
+    width: 34px;
+  }
+
+  .fabric-tag {
+    display: block;
+    width: 18px;
+    padding: 12px 0;
+    font-size: 0.58rem;
+  }
+
+  /* Caja de texto acotada con scroll interno */
+  .sheet-left .page-workarea.inicio-left-content {
+    position: absolute;
+    top: 36px;
+    bottom: 63px;
+    left: 48px;
+    right: 0;
+    height: auto;
+    margin: 0;
+    padding: 8px 44px 20px 29px;
+    overflow-y: auto;
+    gap: 10px;
+  }
+
+  .sheet-left .inicio-intro,
+  .sheet-left .inicio-item {
+    max-width: 100%;
+    font-size: 0.86rem;
+    line-height: 1.42;
+  }
+
+  .storybook-card-inner {
+    max-width: 60%;
+  }
+
+  .note-text {
+    font-size: 0.8rem;
+  }
+
+  /* Decoración inferior izquierda */
+  .workarea-footer-deco {
+    bottom: 45px;
+    right: 35px;
+  }
+
+  .stitched-patch-img {
+    width: 134px;
+  }
+
+  .btn-flower-img {
+    width: 38px;
+    right: -38px;
+    top: -20px;
+  }
+
+  .btn-round-img {
+    width: 36px;
+    bottom: 20px;
+    left: -15px;
+  }
+
+  .bottom-bunny-strip {
+    height: 36px;
+    padding-top: 6px;
+  }
+
+  .strip-bunny {
+    height: 28px;
+  }
+
+  .strip-clover {
+    height: 16px;
+  }
+
+  /* =========================================
+     EFECTO DOG-EAR (ESQUINA INFERIOR DERECHA DOBLADA)
+     ========================================= */
+  .pochette-sheet-box {
+    padding-right: 0;
+    padding-bottom: 0;
+    background-color: rgba(138, 107, 94, 0.14); /* Se asoma sutilmente por debajo del doblez */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+  }
+
+  .pochette-sheet-box::before,
+  .pochette-sheet-box::after {
+    display: none;
+  }
+
+  .sheet-left {
+    position: relative;
+    border-radius: 6px;
+    box-shadow: none;
+    /* Recorta en diagonal la esquina inferior derecha (34px) */
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - 34px),
+      calc(100% - 34px) 100%,
+      0 100%
+    );
+  }
+
+  /* Triangulito de papel doblado hacia arriba */
+  .sheet-left::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 45px;
+    height: 48px;
+    z-index: 15;
+    pointer-events: none;
+    background: linear-gradient(
+      135deg,
+      #fffaf3 0%,
+      #f8e5d3 55%,
+      #e6cbb6 100%
+    );
+    border-top-left-radius: 6px;
+    box-shadow: -3px -3px 6px rgba(74, 53, 47, 0.18);
+  }
+
+  .top-lace-bar {
+    margin-right: 0;
+  }
+
+  .sheet-left .page-workarea.inicio-left-content {
+    padding-right: 25px;
+  }
+
+  /* Mueve los botones/parche un poquito a la izquierda para que no tapen el doblez */
+  .workarea-footer-deco {
+    right: 40px;
+  }
+}
+
+/* =========================================
+   5. MÓVIL (<= 550px)
+   Columna única limpia y legible
+   ========================================= */
+@media (max-width: 550px) {
+  .pochette-frame {
+    height: auto;
+    overflow: visible;
+  }
+
+  .pochette-top-banner {
+    min-height: 98px;
+    padding: 10px 14px 14px;
+    margin-bottom: -4px;
+    background-size: cover;
+  }
+
+  .banner-flowers-half {
+    width: 26%;
+    opacity: 0.85;
+  }
+
+  .banner-kicker {
+    font-size: 0.6rem;
+  }
+
+  .banner-title {
+    font-size: 1.25rem;
+  }
+
+  .banner-subtitle {
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+
+  .banner-ribbon-tag {
+    display: none;
+  }
+
+  .pochette-sheet-box {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow: visible;
+    margin: 8px;
+  }
+
+  .pochette-sheet-box::after {
+    display: none;
+  }
+
+  /* Oculta cenefas laterales gruesas para darle todo el ancho al texto */
+  .vintage-side-band {
+    display: none;
+  }
+
+  .top-lace-bar {
+    height: 24px;
+  }
+
+  .sheet-page {
+    height: auto;
+  }
+
+  .sheet-left {
+    border-bottom: 3px dashed rgba(138, 107, 94, 0.35);
+    overflow: visible;
+  }
+
+  .sheet-left .page-workarea.inicio-left-content {
+    height: auto;
+    margin-top: 28px;
+    padding: 6px 14px 115px 14px;
+    overflow: visible;
+    gap: 8px;
+  }
+
+  .sheet-left .inicio-intro,
+  .sheet-left .inicio-item {
+    max-width: 100%;
+    font-size: 0.8rem;
+    line-height: 1.38;
+  }
+
+  .storybook-card-inner {
+    max-width: 100%;
+  }
+
+  .note-text {
+    font-size: 0.75rem;
+  }
+
+  .workarea-footer-deco {
+    bottom: 34px;
+    right: 8px;
+  }
+
+  .stitched-patch-img {
+    width: 96px;
+  }
+
+  .deco-buttons {
+    width: 24px;
+    height: 78px;
+  }
+
+  .btn-flower-img {
+    width: 28px;
+    right: -28px;
+  }
+
+  .btn-round-img {
+    width: 26px;
+    bottom: 12px;
+  }
+
+  /* Hoja derecha compacta */
+  .sheet-right {
+    min-height: 310px;
+    overflow: hidden;
+  }
+
+  .right-napkin-img {
+    width: 96%;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 10px;
+  }
+
+  .napkin-patch {
+    top: 28px;
+    right: 18px;
+    width: 64px;
+  }
+
+  .right-bottom-deco {
+    padding: 0 10px;
+  }
+
+  .deco-pocket-img {
+    width: 100px;
+  }
+
+  .deco-small-tag-img {
+    width: 88px;
+    margin-bottom: -18px;
+  }
+
+  .right-medallion-absolute {
+    left: 66%;
+  }
+
+  .deco-medallion-img {
+    width: 94px;
+  }
+
+  .bottom-bunny-strip {
+    height: 28px;
+    padding-top: 4px;
+  }
+
+  .strip-bunny {
+    height: 21px;
+  }
+
+  .strip-clover {
+    height: 13px;
+  }
+}
+
+
 
 
 
