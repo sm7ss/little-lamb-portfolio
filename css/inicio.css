@@ -1226,7 +1226,7 @@
    4. TABLET CON MENÚ HAMBURGUESA (550px – 850px)
    Una sola hoja fija con efecto de hoja doblada a la derecha
    ========================================= */
-@media (min-width: 550px) and (max-width: 850px) {
+@media (min-width: 551px) and (max-width: 850px) {
   body {
     height: 100dvh;
     overflow: hidden;
@@ -1259,8 +1259,8 @@
   /* Banner superior */
   .pochette-top-banner {
     min-height: 95px;
-    padding: 5px 0 10px;
-    margin-bottom: -6px;
+    padding: 0px 0 10px;
+    margin-bottom: -5px;
     background-size: 105% auto;
   }
 
@@ -1274,6 +1274,7 @@
 
   .banner-subtitle {
     font-size: 0.82rem;
+    padding: 5px 25px;
   }
 
   .banner-ribbon-tag {
@@ -1358,7 +1359,7 @@
   }
 
   .storybook-card-inner {
-    max-width: 60%;
+    max-width: 55%;
   }
 
   .note-text {
@@ -1367,8 +1368,7 @@
 
   /* Decoración inferior izquierda */
   .workarea-footer-deco {
-    bottom: 45px;
-    right: 35px;
+    bottom: 75px;
   }
 
   .stitched-patch-img {
@@ -1460,42 +1460,44 @@
 
   /* Mueve los botones/parche un poquito a la izquierda para que no tapen el doblez */
   .workarea-footer-deco {
-    right: 40px;
+    right: 10px;
   }
 }
 
 /* =========================================
    5. MÓVIL (<= 550px)
-   Columna única limpia y legible
+   Columna única fija dentro de la pantalla
    ========================================= */
 @media (max-width: 550px) {
   .pochette-frame {
-    height: auto;
-    overflow: visible;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
   }
 
   .pochette-top-banner {
-    min-height: 98px;
-    padding: 10px 14px 14px;
+    min-height: 86px;
+    padding: 4px 14px 12px;
     margin-bottom: -4px;
     background-size: cover;
+    flex-shrink: 0;
   }
 
   .banner-flowers-half {
-    width: 26%;
+    width: 30%;
     opacity: 0.85;
   }
 
   .banner-kicker {
-    font-size: 0.6rem;
+    font-size: 0.5rem;
   }
 
   .banner-title {
-    font-size: 1.25rem;
+    font-size: 1.20rem;
   }
 
   .banner-subtitle {
-    font-size: 0.72rem;
+    font-size: 0.70rem;
     line-height: 1.25;
   }
 
@@ -1503,40 +1505,105 @@
     display: none;
   }
 
+  /* Pliego de 1 sola columna con altura estricta */
   .pochette-sheet-box {
-    grid-template-columns: 1fr;
+    flex: 1;
+    min-height: 0;
     height: auto;
-    overflow: visible;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr);
     margin: 8px;
+    padding-right: 0;
+    padding-bottom: 0;
+    background-color: rgba(138, 107, 94, 0.14);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
   }
 
+  /* Oculta la página derecha y la costura central */
+  .sheet-right,
+  .pochette-sheet-box::before,
   .pochette-sheet-box::after {
     display: none;
   }
 
-  /* Oculta cenefas laterales gruesas para darle todo el ancho al texto */
+  /* Página izquierda fija con dog-ear */
+  .sheet-page,
+  .sheet-left {
+    position: relative;
+    height: 100%;
+    min-height: 0;
+    z-index: 2;
+    border-bottom: none;
+    border-radius: 6px;
+    box-shadow: none;
+    overflow: hidden;
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - 34px),
+      calc(100% - 34px) 100%,
+      0 100%
+    );
+  }
+
+  /* Triangulito doblado en la esquina inferior derecha */
+  .sheet-left::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 38px;
+    height: 38px;
+    z-index: 15;
+    pointer-events: none;
+    background: linear-gradient(
+      135deg,
+      #fffaf3 0%,
+      #f8e5d3 55%,
+      #e6cbb6 100%
+    );
+    border-top-left-radius: 6px;
+    box-shadow: -3px -3px 6px rgba(74, 53, 47, 0.18);
+  }
+
+  /* Cenefa izquierda acotada para que no empuje el alto */
   .vintage-side-band {
+    width: 44px;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .motif-floral {
+    width: 40px;
+  }
+
+  .motif-bow {
+    width: 30px;
+  }
+
+  .fabric-tag {
     display: none;
   }
 
   .top-lace-bar {
-    height: 24px;
+    height: 26px;
+    margin-right: 0;
   }
 
-  .sheet-page {
-    height: auto;
-  }
-
-  .sheet-left {
-    border-bottom: 3px dashed rgba(138, 107, 94, 0.35);
-    overflow: visible;
-  }
-
+  /* Caja de texto acotada con scroll interno */
   .sheet-left .page-workarea.inicio-left-content {
+    position: absolute;
+    top: 30px;
+    bottom: 36px; /* Termina justo arriba de la tira de conejitos (28px) */
+    left: 44px;   /* Empieza justo después de la cenefa (44px) */
+    right: 0;
     height: auto;
-    margin-top: 28px;
-    padding: 6px 14px 115px 14px;
-    overflow: visible;
+    margin: 0;
+    padding: 6px 16px 14px 16px;
+    overflow-y: auto;
     gap: 8px;
   }
 
@@ -1555,81 +1622,23 @@
     font-size: 0.75rem;
   }
 
+  .stitched-patch-img,
+  .deco-buttons,
   .workarea-footer-deco {
-    bottom: 34px;
-    right: 8px;
-  }
-
-  .stitched-patch-img {
-    width: 96px;
-  }
-
-  .deco-buttons {
-    width: 24px;
-    height: 78px;
-  }
-
-  .btn-flower-img {
-    width: 28px;
-    right: -28px;
-  }
-
-  .btn-round-img {
-    width: 26px;
-    bottom: 12px;
-  }
-
-  /* Hoja derecha compacta */
-  .sheet-right {
-    min-height: 310px;
-    overflow: hidden;
-  }
-
-  .right-napkin-img {
-    width: 96%;
-    left: 50%;
-    transform: translateX(-50%);
-    top: 10px;
-  }
-
-  .napkin-patch {
-    top: 28px;
-    right: 18px;
-    width: 64px;
-  }
-
-  .right-bottom-deco {
-    padding: 0 10px;
-  }
-
-  .deco-pocket-img {
-    width: 100px;
-  }
-
-  .deco-small-tag-img {
-    width: 88px;
-    margin-bottom: -18px;
-  }
-
-  .right-medallion-absolute {
-    left: 66%;
-  }
-
-  .deco-medallion-img {
-    width: 94px;
+    display: none;
   }
 
   .bottom-bunny-strip {
-    height: 28px;
+    height: 30px;
     padding-top: 4px;
   }
 
   .strip-bunny {
-    height: 21px;
+    height: 25px;
   }
 
   .strip-clover {
-    height: 13px;
+    height: 16px;
   }
 }
 
