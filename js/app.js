@@ -17,6 +17,81 @@ async function renderSection(sectionKey) {
   }
 }
 
+/* ===== CHIVATO TEMPORAL DE MEDIDAS Y LÍMITE DE ALTURA ===== */
+(() => {
+  const badge = document.createElement("div");
+  Object.assign(badge.style, {
+    position: "fixed",
+    bottom: "10px",
+    left: "10px",
+    zIndex: "99999",
+    padding: "6px 12px",
+    borderRadius: "10px",
+    background: "#4A352F",
+    color: "#FFF6F1",
+    fontFamily: "monospace",
+    fontSize: "12px",
+    fontWeight: "bold",
+    boxShadow: "0 4px 12px rgba(0,0,0,0.25)",
+    pointerEvents: "none"
+  });
+  document.body.appendChild(badge);
+
+  // Línea roja guía que marca el límite de altura del breakpoint actual
+  const guideLine = document.createElement("div");
+  Object.assign(guideLine.style, {
+    position: "fixed",
+    left: "0",
+    right: "0",
+    borderTop: "2px dashed #ff3b5c",
+    zIndex: "99998",
+    pointerEvents: "none"
+  });
+  document.body.appendChild(guideLine);
+
+  const updateDebug = () => {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    let label = "DESKTOP GRANDE (>1710w & >900h)";
+    let limitH = 900;
+
+    if (w <= 550) {
+      label = "MÓVIL (<=550w) - Scroll libre";
+      limitH = null;
+    } else if (w <= 850) {
+      label = "TABLET HAMBURGUESA (550-850w) - Scroll libre";
+      limitH = null;
+    } else if (w <= 1100 || h <= 650) {
+      label = "LAPTOP CHICA (<=1100w / H<=650)";
+      limitH = 650;
+    } else if (w <= 1400 || h <= 760) {
+      label = "LAPTOP ESTÁNDAR (<=1400w / H<=760)";
+      limitH = 760;
+    } else if (w <= 1710 || h <= 900) {
+      label = "MONITOR MEDIANO (<=1710w / H<=900)";
+      limitH = 900;
+    }
+
+    // Revisa si el contenido del dashboard se está desbordando verticalmente
+    const shell = document.querySelector(".dashboard-shell");
+    const overflow = shell && limitH && shell.scrollHeight > h + 2;
+
+    badge.textContent = `${w} × ${h}px | ${label}${overflow ? " ⚠️ ¡TE PASASTE DE ALTO!" : ""}`;
+    badge.style.background = overflow ? "#d90429" : "#4A352F";
+
+    if (limitH) {
+      guideLine.style.display = "block";
+      guideLine.style.top = `${limitH}px`;
+    } else {
+      guideLine.style.display = "none";
+    }
+  };
+
+  window.addEventListener("resize", updateDebug);
+  window.addEventListener("load", updateDebug);
+  updateDebug();
+})();
+
 navItems.forEach((item) => {
   item.addEventListener('click', () => {
     navItems.forEach((btn) => btn.classList.remove('active'));
@@ -53,6 +128,25 @@ document.addEventListener("DOMContentLoaded", () => {
     navToggle.classList.toggle("is-open", isOpen);
     navToggle.setAttribute("aria-expanded", String(isOpen));
   });
+});
+
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('#bento-scroll-btn');
+  if (!btn) return;
+
+  const bentoRow = document.querySelector('.bento-col-left');
+  if (!bentoRow) return;
+
+  const maxScroll = bentoRow.scrollWidth - bentoRow.clientWidth;
+  const atEnd = bentoRow.scrollLeft >= maxScroll - 8;
+
+  bentoRow.scrollTo({
+    left: atEnd ? 0 : maxScroll,
+    behavior: 'smooth',
+  });
+
+  // Cambia la flechita según hacia dónde va
+  btn.textContent = atEnd ? '❯' : '❮';
 });
 
 const PROJECTS_DATA = {

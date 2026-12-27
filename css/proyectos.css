@@ -19,8 +19,12 @@
 
 /* Marco exterior rayado vertical en cocoa suave */
 .cafe-frame {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   border: 8px solid var(--cocoa-dark);
-  padding: 0px 20px;
+  padding: 0 20px 14px;
   border-radius: 26px;
   box-sizing: border-box;
   overflow: hidden;
@@ -38,8 +42,9 @@
 /* ===== TOLDO + LETRERO CENTRAL ===== */
 .cafe-header {
   position: relative;
-  margin: 0 -22px 14px;
-  padding-bottom: 10px;
+  margin: 0 -22px 10px;
+  padding-bottom: 12px;
+  flex-shrink: 0;
 }
 
 .dots {
@@ -124,12 +129,14 @@
 
 /* ===== PESTAÑAS TIPO FÓLDER ===== */
 .cafe-folder-tabs {
+  align-self: flex-start;
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   background-color: var(--cream-bg);
   padding: 15px 20px 4px;
-  border-radius: 20px 20px 0 0;
+  border-radius: 10px 10px 0 0;
   position: relative;
   z-index: 3;
   box-shadow: inset 0 6px 0 -4px transparent;
@@ -143,7 +150,7 @@
     left: 9px;
     right:9px;
     bottom: 0;
-    border-radius: 20px 20px 0 0;
+    border-radius: 15px 15px 0 0;
 
     border-top: 2px dashed var(--rose-accent);
     border-left: 2px dashed var(--rose-accent);
@@ -184,15 +191,18 @@
 
 /* ===== HOJA PRINCIPAL ===== */
 .cafe-sheet {
-    height: 77%;
-    background-color: var(--cream-bg);
-    border-radius: 0 22px 22px 22px;
-    padding: 20px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    position: relative;
-    z-index: 2;
+  flex: 1;
+  min-height: 0;
+  height: auto; /* Reemplaza height: 77% para que se adapte exacto al marco */
+  background-color: var(--cream-bg);
+  border-radius: 0 22px 22px 22px;
+  padding: 15px 15px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
 }
 
 .cafe-sheet::before {
@@ -213,11 +223,12 @@
 .cafe-hero-banner {
   position: relative;
   border-radius: 16px;
-  padding: 60px 20px;
+  padding: 10px 16px;
+  height: auto;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 100px;
   gap: 16px;
   color: var(--cream-bg);
   background-image: repeating-linear-gradient(
@@ -375,7 +386,8 @@
 .bento-col-right {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+  min-height: 0;
 }
 
 .bento-heading {
@@ -443,8 +455,9 @@
 
 /* ===== PIE RAYADO ===== */
 .cafe-footer {
-  border-radius: 0 0 14px 14px;
+  border-radius: 0 0 20px 20px;
   padding: 8px;
+  margin-bottom: 5px;
   text-align: center;
   font-family: 'Fredoka', sans-serif;
   font-size: 0.82rem;
@@ -472,6 +485,855 @@
   font-size: 0.88rem;
   line-height: 1.52;
 }
+
+
+
+
+
+
+
+
+
+
+
+.bento-scroll-btn {
+  display: none;
+}
+
+/* =========================================
+   1. MONITOR MEDIANO / LAPTOP 16" (<= 1710px o alto <= 900px)
+   ========================================= */
+@media (max-width: 1710px), (max-height: 900px) {
+  .cafe-frame {
+    border-width: 7px;
+    padding: 0 16px 12px;
+  }
+
+  .cafe-header {
+    margin: 0 -18px 8px;
+    padding-bottom: 10px;
+  }
+
+  .cafe-sign {
+    padding: 10px 24px;
+  }
+
+  .sign-text h2 {
+    font-size: 1.25rem;
+  }
+
+  .cafe-folder-tabs {
+    padding: 12px 16px 4px;
+    border-radius: 8px 8px 0px 0px;
+  }
+
+  .proyecto-tab {
+    font-size: 0.9rem;
+    padding: 5px 10px;
+  }
+
+  .cafe-sheet {
+    padding: 14px 15px 15px;
+    gap: 10px;
+  }
+
+  .hero-title {
+    font-size: 1.4rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.87rem;
+    margin: 3px 0 10px;
+  }
+
+  .hero-circle {
+    width: 74px;
+    height: 74px;
+    font-size: 1.75rem;
+  }
+
+  .cafe-bento {
+    grid-template-columns: 155px 1fr 1fr;
+    gap: 12px;
+  }
+
+  .bento-note {
+    font-size: 0.87rem;
+    line-height: 1.44;
+    padding: 12px 14px;
+  }
+
+  .heading-sub {
+    margin-right: 10px;
+  }
+}
+
+/* =========================================
+   2. LAPTOP ESTÁNDAR (<= 1400px o alto <= 760px)
+   ========================================= */
+@media (max-width: 1400px), (max-height: 760px) {
+  .cafe-frame {
+    border-width: 6px;
+    padding: 0 14px 10px;
+    border-radius: 22px;
+  }
+
+  .cafe-header {
+    margin: 0 -16px 6px;
+    padding-bottom: 8px;
+  }
+
+  .cafe-line {
+    height: 22px;
+  }
+
+  .cafe-awning {
+    height: 30px;
+  }
+
+  .awning-flap {
+    height: 38px;
+  }
+
+  .cafe-sign {
+    padding: 7px 20px;
+    gap: 10px;
+  }
+
+  .sign-text h2 {
+    font-size: 1.12rem;
+  }
+
+  .sign-text p {
+    font-size: 0.72rem;
+  }
+
+  .cafe-folder-tabs {
+    padding: 10px 14px 3px;
+    gap: 6px;
+  }
+
+  .proyecto-tab {
+    font-size: 0.82rem;
+    padding: 4px 9px;
+  }
+
+  .cafe-sheet {
+    padding: 15px 15px 13px;
+    gap: 9px;
+  }
+
+  .cafe-hero-banner {
+    padding: 10px 14px;
+    border-radius: 14px;
+  }
+
+  .hero-title {
+    font-size: 1.22rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.8rem;
+    margin: 2px 0 8px;
+    line-height: 1.3;
+  }
+
+  .pill {
+    padding: 3px 10px;
+    font-size: 0.74rem;
+  }
+
+  .hero-circle {
+    width: 62px;
+    height: 62px;
+    border-width: 3px;
+    font-size: 1.45rem;
+  }
+
+  .cafe-bento {
+    grid-template-columns: 142px 1fr 1fr;
+    gap: 10px;
+  }
+
+  .bento-col-left {
+    gap: 7px;
+  }
+
+  .mini-card {
+    padding: 8px 6px;
+  }
+
+  .mini-label {
+    font-size: 0.7rem;
+  }
+
+  .mini-card strong {
+    font-size: 0.96rem;
+  }
+
+  .split-buttons {
+    gap: 6px;
+  }
+
+  .split-btn {
+    font-size: 0.8rem;
+  }
+
+  .split-icon {
+    width: 32px;
+  }
+
+  .split-label {
+    padding: 5px 8px;
+  }
+
+  .badge-letter {
+    width: 22px;
+    height: 22px;
+    font-size: 0.8rem;
+  }
+
+  .bento-heading h4 {
+    font-size: 0.95rem;
+  }
+
+  .heading-sub {
+    display: none;
+  }
+
+  .bento-note {
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    line-height: 1.38;
+    align-items: flex-start;
+  }
+
+  .cafe-footer {
+    padding: 5px;
+    font-size: 0.74rem;
+  }
+}
+
+/* =========================================
+   3. LAPTOP CHICA / TABLET HORIZONTAL (<= 1100px o alto <= 650px)
+   ========================================= */
+@media (max-width: 1100px), (max-height: 650px) {
+  .cafe-frame {
+    border-width: 5px;
+    padding: 0 10px 8px;
+    border-radius: 18px;
+  }
+
+  .cafe-header {
+    margin: 0 -12px 4px;
+    padding-bottom: 6px;
+  }
+
+  .cafe-line {
+    height: 18px;
+  }
+
+  .cafe-awning {
+    height: 24px;
+  }
+
+  .awning-flap {
+    height: 30px;
+  }
+
+  .cafe-sign {
+    padding: 5px 16px;
+    border-width: 2px;
+  }
+
+  .sign-text h2 {
+    font-size: 1rem;
+  }
+
+  .sign-text p {
+    font-size: 0.66rem;
+  }
+
+  .cafe-folder-tabs {
+    padding: 10px 15px 3px;
+    gap: 4px;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .proyecto-tab {
+    font-size: 0.76rem;
+    padding: 3px 8px;
+  }
+
+  .cafe-sheet {
+    padding: 15px 15px 15px;
+    gap: 7px;
+    border-radius: 0 16px 16px 16px;
+  }
+
+  .cafe-hero-banner {
+    padding: 8px 12px;
+    border-radius: 12px;
+  }
+
+  .hero-title {
+    font-size: 1.08rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.78rem;
+    margin: 2px 0 6px;
+    line-height: 1.25;
+  }
+
+  .hero-pills {
+    gap: 6px;
+  }
+
+  .pill {
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    border-width: 1.5px;
+  }
+
+  .hero-circle {
+    width: 50px;
+    height: 50px;
+    border-width: 2px;
+    font-size: 1.2rem;
+  }
+
+  .cafe-bento {
+    grid-template-columns: 126px 1fr 1fr;
+    gap: 8px;
+  }
+
+  .bento-col-left {
+    gap: 5px;
+  }
+
+  .mini-card {
+    padding: 6px 4px;
+    border-radius: 10px;
+  }
+
+  .mini-label {
+    font-size: 0.64rem;
+  }
+
+  .mini-card strong {
+    font-size: 0.84rem;
+  }
+
+  .split-buttons {
+    gap: 4px;
+  }
+
+  .split-btn {
+    font-size: 0.74rem;
+    border-radius: 8px;
+  }
+
+  .split-icon {
+    width: 26px;
+  }
+
+  .split-label {
+    padding: 4px 6px;
+  }
+
+  .bento-heading {
+    padding-bottom: 4px;
+  }
+
+  .badge-letter {
+    width: 20px;
+    height: 20px;
+    font-size: 0.74rem;
+  }
+
+  .bento-heading h4 {
+    font-size: 0.88rem;
+  }
+
+  .heading-sub {
+    display: flex;
+    align-items: end;
+  }
+
+  .bento-note {
+    padding: 8px 10px;
+    font-size: 0.77rem;
+    line-height: 1.32;
+    border-radius: 11px;
+  }
+
+  .cafe-footer {
+    padding: 4px;
+    font-size: 0.7rem;
+  }
+}
+
+/* =========================================
+   4. TABLET CON MENÚ HAMBURGUESA (550px – 850px)
+   A y B en 2 columnas arriba + métricas y botones en fila abajo
+   ========================================= */
+@media (max-width: 850px) {
+  .cafe-frame {
+    border-width: 6px;
+    padding: 0 3px 3px;
+    border-radius: 20px;
+  }
+
+  .cafe-header {
+    margin: 0 -14px 6px;
+    padding-bottom: 8px;
+  }
+
+  .cafe-line {
+    height: 10px;
+  }
+
+  .cafe-awning {
+    height: 22px;
+  }
+
+  .awning-flap {
+    height: 32px;
+  }
+
+  .cafe-sign {
+    padding: 3px 10px;
+  }
+
+  .sign-text h2 {
+    font-size: 1.12rem;
+  }
+
+  .sign-text p {
+    font-size: 0.72rem;
+    margin: 0px;
+    padding: 0px;
+  }
+
+  .cafe-folder-tabs {
+    width:90%;
+    box-sizing: border-box;
+    justify-content: space-between;
+    padding: 12px 14px 4px;
+    gap: 4px;
+  }
+
+  .proyecto-tab {
+    flex: 1;
+    justify-content: center;
+    font-size: 0.8rem;
+    padding: 5px 6px;
+  }
+
+  /* Scroll interno en la hoja crema si la altura es baja (ej. 550px) */
+  .cafe-sheet {
+    overflow-y: auto;
+    padding: 5px 11px;
+    gap: 6px;
+    border-radius: 0 18px 18px 18px;
+  }
+
+  .cafe-sheet::before {
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    bottom: 5px;
+  }
+
+  .cafe-hero-banner {
+    padding: 6px 12px;
+    gap: 10px;
+  }
+
+  .hero-title {
+    font-size: 1.08rem;
+    line-height: 1.15;
+  }
+
+  .hero-subtitle {
+    font-size: 0.76rem;
+    line-height: 1.25;
+    margin: 2px 0 5px;
+    max-height: 2.5em; /* Estrictamente 2 líneas visibles */
+    overflow-y: auto;  /* Si el texto es más largo, hace scroll interno */
+    padding-right: 4px;
+  }
+
+  .hero-circle {
+    width: 55px;
+    height: 55px;
+    font-size: 1.25rem;
+  }
+
+  /* Grid de 2 columnas para A y B, y la columna izquierda pasa abajo */
+  .cafe-bento {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .bento-col-mid,
+  .bento-col-right {
+    min-height: 0;
+    gap: 5px;
+  }
+
+  .bento-note {
+    min-height: 0;
+    padding: 7px 9px;
+    font-size: 0.78rem;
+    line-height: 1.34;
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+
+  /* Barra inferior con scroll horizontal suave (carrusel) */
+  .bento-col-left {
+    position: relative;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 8px;
+    margin: 0 8px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+  }
+
+  #proj-btn-github {
+    margin-left: 0px;
+  }
+
+  /* Las 2 métricas se ajustan exacto al espacio restante */
+  .mini-card {
+    flex: 0 0 calc(50% - 23px);
+    box-sizing: border-box;
+    min-width: 110px;
+    padding: 4px 6px;
+    justify-content: center;
+    scroll-snap-align: start;
+  }
+
+  /* Scrollbar súper sutil estilo cocoa */
+  .bento-col-left::-webkit-scrollbar {
+    height: 3px;
+  }
+
+  .bento-col-left::-webkit-scrollbar-track {
+    background: rgba(184, 151, 145, 0.18);
+    border-radius: 999px;
+  }
+
+  .bento-col-left::-webkit-scrollbar-thumb {
+    background: var(--cocoa-light);
+    border-radius: 999px;
+  }
+
+  .bento-col-left .border {
+    display: none;
+  }
+
+  /* Las 2 métricas ocupan toda la vista inicial (sin asomar la compu cortada) */
+  .mini-card {
+    flex: 0 0 calc(50% - 21px);
+    min-width: 112px;
+    padding: 4px 6px;
+    justify-content: center;
+    scroll-snap-align: start;
+  }
+
+  .mini-label {
+    font-size: 0.65rem;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .mini-card strong {
+    font-size: 0.85rem;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  /* Desenvuelve .split-buttons para que los 3 links entren al mismo carrusel */
+  .split-buttons {
+    display: contents;
+  }
+
+/* 3. Let the 3 buttons shrink slightly so GitHub, Métricas, Docs + ❮ all fit cleanly */
+  .split-btn {
+    flex: 0 0 calc(33.33% - 18px);
+    min-width: 96px;
+    font-size: 0.76rem;
+    scroll-snap-align: start;
+  }
+
+  .split-icon {
+    width: 25px;
+    font-size: 0.74rem;
+    flex-shrink: 0;
+  }
+
+  .split-label {
+    padding: 5px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .bento-heading {
+    padding-bottom: 3px;
+  }
+
+  .badge-letter {
+    width: 15px;
+    height: 15px;
+    font-size: 0.75rem;
+  }
+
+  .bento-heading h4 {
+    font-size: 0.9rem;
+  }
+
+  .hero-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .hero-pills {
+    gap: 4px;
+  }
+
+  .pill {
+    padding: 2px 7px;
+    font-size: 0.65rem;
+    border-width: 1.5px;
+  }
+
+  .cafe-footer {
+    font-size: 0;
+    height: 12px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .heading-sub {
+    display: none;
+  }
+
+  .bento-scroll-btn {
+    position: sticky;
+    right: 0;
+    flex: 0 0 26px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cream-bg);
+    background-color: var(--cocoa-mid);
+    border: 2px solid var(--cocoa-dark);
+    border-radius: 10px;
+    box-shadow: 0 0 0 4px var(--cream-bg);
+    cursor: pointer;
+    z-index: 4;
+    padding: 0;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .bento-scroll-btn:hover {
+    background-color: var(--cocoa-dark);
+  }
+
+  .bento-scroll-btn:active {
+    transform: scale(0.94);
+  }
+}
+
+/* =========================================
+   5. MÓVIL (<= 550px)
+   1 columna ordenada con scroll interno en la hoja
+   ========================================= */
+/* Tiny polish for narrow phones (<= 550px) */
+@media (max-width: 550px) {
+  .cafe-folder-tabs {
+    width: 90%;
+    padding: 10px 12px 4px;
+  }
+
+  .cafe-folder-tabs::before {
+    top: 4px;
+    left: 6px;
+    right:6px;
+    bottom: 0;
+}
+
+  .proyecto-tab {
+    font-size: 0.72rem;
+    padding: 4px 0px;
+  }
+
+  .hero-circle {
+    width: 50px;
+    height: 50px;
+    font-size: 1.15rem;
+  }
+
+  .cafe-sheet {
+    padding: 5px 10px;
+  }
+
+    .cafe-sheet::before {
+    top: 4px;
+    left: 6px;
+    right: 6px;
+    bottom: 5px;
+  }
+
+  .cafe-hero-banner {
+    padding: 6px 12px;
+    gap: 10px;
+  }
+
+  .hero-title {
+    font-size: 1rem;
+    line-height: 1.15;
+  }
+
+  .hero-subtitle {
+    font-size: 0.75rem;
+    line-height: 1.25;
+    margin: 2px 0 5px;
+    max-height: 2.5em; /* Estrictamente 2 líneas visibles */
+    overflow-y: auto;  /* Si el texto es más largo, hace scroll interno */
+    padding-right: 4px;
+  }
+
+  .hero-circle {
+    width: 50px;
+    height: 50px;
+    font-size: 1.25rem;
+  }
+
+.hero-pills {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 4px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Subtle light scrollbar that matches the cocoa banner */
+  .hero-pills::-webkit-scrollbar {
+    height: 1px;
+  }
+
+  .hero-pills::-webkit-scrollbar-track {
+    background: rgba(255, 253, 247, 0.2);
+    border-radius: 999px;
+  }
+
+  .hero-pills::-webkit-scrollbar-thumb {
+    background: var(--rose-base);
+    border-radius: 999px;
+  }
+
+  .pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 2px 7px;
+    font-size: 0.65rem;
+    border-width: 1.5px;
+  }
+
+  .proyectos-page,
+  .cafe-frame {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .cafe-sheet {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden; /* Prevents the sheet itself from growing past the frame */
+    display: flex;
+    flex-direction: column;
+    padding: 5px 10px;
+    gap: 6px;
+  }
+
+  .cafe-bento {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 6px;
+    overflow: hidden;
+  }
+
+  .bento-col-mid,
+  .bento-col-right {
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow: hidden;
+  }
+
+  /* Hard cap + internal scroll so the text can NEVER push Row 2 down */
+  .bento-note {
+    flex: 1;
+    min-height: 0;
+    max-height: 100%; /* Guarantees room for the metrics + arrow button below */
+    overflow-y: auto;
+    padding: 6px 8px;
+    font-size: 0.74rem;
+    line-height: 1.32;
+    align-items: flex-start;
+  }
+
+  .bento-col-left {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-shrink: 0;
+    margin: 0 2px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
 
 
 
