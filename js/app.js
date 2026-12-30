@@ -280,6 +280,36 @@ document.addEventListener("click", (e) => {
   document.getElementById("proj-text-b").textContent = data.textB;
 });
 
+document.addEventListener("click", (e) => {
+  const prevBtn = e.target.closest("#stack-scroll-prev");
+  const nextBtn = e.target.closest("#stack-scroll-next");
+  if (!prevBtn && !nextBtn) return;
+
+  const stackButtons = document.getElementById("stack-buttons");
+  if (!stackButtons) return;
+
+  const step = Math.max(180, Math.floor(stackButtons.clientWidth * 0.7));
+  const atStart = stackButtons.scrollLeft <= 4;
+  const maxScroll = stackButtons.scrollWidth - stackButtons.clientWidth;
+  const atEnd = stackButtons.scrollLeft >= maxScroll - 4;
+
+  if (nextBtn) {
+    if (atEnd) {
+      // At right limit → wrap to left limit
+      stackButtons.scrollTo({ left: 0, behavior: "smooth" });
+    } else {
+      stackButtons.scrollBy({ left: step, behavior: "smooth" });
+    }
+  } else if (prevBtn) {
+    if (atStart) {
+      // At left limit → wrap to right limit
+      stackButtons.scrollTo({ left: maxScroll, behavior: "smooth" });
+    } else {
+      stackButtons.scrollBy({ left: -step, behavior: "smooth" });
+    }
+  }
+});
+
 const stackData = {
   python: {
     emoji: '🐍',

@@ -17,71 +17,91 @@
           <img src="../assets/mono_stack_liston.png" alt="" class="stack-header-bow" aria-hidden="true" />
         </div>
 
-        <div class="stack-buttons" role="tablist" aria-label="Herramientas del Stack">
-          <span class="stack-cat-label">Procesamiento y Datos</span>
-          <button class="stack-pill active" type="button" data-tech="python">
-            <span class="pill-icon">🐍</span>
-            <span class="pill-name">Python</span>
-          </button>
-          <button class="stack-pill" type="button" data-tech="polars">
-            <span class="pill-icon">🐻‍❄️</span>
-            <span class="pill-name">Polars</span>
-          </button>
-          <button class="stack-pill" type="button" data-tech="pyarrow">
-            <span class="pill-icon">🏹</span>
-            <span class="pill-name">PyArrow</span>
-          </button>
-          <button class="stack-pill" type="button" data-tech="duckdb">
-            <span class="pill-icon">🦆</span>
-            <span class="pill-name">DuckDB</span>
-          </button>
-          <button class="stack-pill" type="button" data-tech="pandas_numpy">
-            <span class="pill-icon">🐼</span>
-            <span class="pill-name">Pandas y NumPy</span>
-          </button>
+        <div class="stack-carousel-wrap">
+          <button
+  type="button"
+  class="stack-scroll-btn stack-scroll-btn--prev"
+  id="stack-scroll-prev"
+  aria-label="Ver herramientas anteriores"
+>
+  ❮
+</button>
 
-          <span class="stack-cat-label">Calidad, Validación y Config</span>
-          <button class="stack-pill" type="button" data-tech="pydantic">
-            <span class="pill-icon">🛡️</span>
-            <span class="pill-name">Pydantic</span>
-          </button>
-          <button class="stack-pill" type="button" data-tech="pandera">
-            <span class="pill-icon">📐</span>
-            <span class="pill-name">Pandera</span>
-          </button>
-          <button class="stack-pill" type="button" data-tech="yaml_toml">
-            <span class="pill-icon">📝</span>
-            <span class="pill-name">YAML y TOML</span>
-          </button>
+  <div class="stack-buttons" id="stack-buttons" role="tablist" aria-label="Herramientas del Stack">
+    <span class="stack-cat-label">Procesamiento y Datos</span>
+    <button class="stack-pill active" type="button" data-tech="python">
+      <span class="pill-icon">🐍</span>
+      <span class="pill-name">Python</span>
+    </button>
+    <button class="stack-pill" type="button" data-tech="polars">
+      <span class="pill-icon">🐻‍❄️</span>
+      <span class="pill-name">Polars</span>
+    </button>
+    <button class="stack-pill" type="button" data-tech="pyarrow">
+      <span class="pill-icon">🏹</span>
+      <span class="pill-name">PyArrow</span>
+    </button>
+    <button class="stack-pill" type="button" data-tech="duckdb">
+      <span class="pill-icon">🦆</span>
+      <span class="pill-name">DuckDB</span>
+    </button>
+    <button class="stack-pill" type="button" data-tech="pandas_numpy">
+      <span class="pill-icon">🐼</span>
+      <span class="pill-name">Pandas y NumPy</span>
+    </button>
 
-          <span class="stack-cat-label">Machine Learning</span>
-          <button class="stack-pill" type="button" data-tech="sklearn">
-            <span class="pill-icon">🧪</span>
-            <span class="pill-name">Scikit-learn</span>
-          </button>
-          <button class="stack-pill" type="button" data-tech="xgboost">
-            <span class="pill-icon">⚡</span>
-            <span class="pill-name">XGBoost</span>
-          </button>
+    <span class="stack-cat-label">Calidad, Validación y Config</span>
+    <button class="stack-pill" type="button" data-tech="pydantic">
+      <span class="pill-icon">🛡️</span>
+      <span class="pill-name">Pydantic</span>
+    </button>
+    <button class="stack-pill" type="button" data-tech="pandera">
+      <span class="pill-icon">📐</span>
+      <span class="pill-name">Pandera</span>
+    </button>
+    <button class="stack-pill" type="button" data-tech="yaml_toml">
+      <span class="pill-icon">📝</span>
+      <span class="pill-name">YAML y TOML</span>
+    </button>
 
-          <span class="stack-cat-label">Orquestación, Infra y Viz</span>
-          <button class="stack-pill" type="button" data-tech="docker">
-            <span class="pill-icon">🐳</span>
-            <span class="pill-name">Docker</span>
-          </button>
-          <button class="stack-pill" type="button" data-tech="hydra_prefect_ray">
-            <span class="pill-icon">⚙️</span>
-            <span class="pill-name">Hydra, Prefect y Ray</span>
-          </button>
-          <button class="stack-pill" type="button" data-tech="streamlit_plotly">
-            <span class="pill-icon">📊</span>
-            <span class="pill-name">Streamlit y Plotly</span>
-          </button>
-          <button class="stack-pill" type="button" data-tech="postgresql">
-            <span class="pill-icon">🐘</span>
-            <span class="pill-name">PostgreSQL</span>
-          </button>
-        </div>
+    <span class="stack-cat-label">Machine Learning</span>
+    <button class="stack-pill" type="button" data-tech="sklearn">
+      <span class="pill-icon">🧪</span>
+      <span class="pill-name">Scikit-learn</span>
+    </button>
+    <button class="stack-pill" type="button" data-tech="xgboost">
+      <span class="pill-icon">⚡</span>
+      <span class="pill-name">XGBoost</span>
+    </button>
+
+    <span class="stack-cat-label">Orquestación, Infra y Viz</span>
+    <button class="stack-pill" type="button" data-tech="docker">
+      <span class="pill-icon">🐳</span>
+      <span class="pill-name">Docker</span>
+    </button>
+    <button class="stack-pill" type="button" data-tech="hydra_prefect_ray">
+      <span class="pill-icon">⚙️</span>
+      <span class="pill-name">Hydra, Prefect y Ray</span>
+    </button>
+    <button class="stack-pill" type="button" data-tech="streamlit_plotly">
+      <span class="pill-icon">📊</span>
+      <span class="pill-name">Streamlit y Plotly</span>
+    </button>
+    <button class="stack-pill" type="button" data-tech="postgresql">
+      <span class="pill-icon">🐘</span>
+      <span class="pill-name">PostgreSQL</span>
+    </button>
+  </div>
+
+  <button
+    type="button"
+    class="stack-scroll-btn stack-scroll-btn--next"
+    id="stack-scroll-next"
+    aria-label="Ver más herramientas"
+  >
+    ❯
+  </button>
+</div>
 
         <div class="stack-extra-badge">
           <samp>¡haz clic en una herramienta!</samp>
