@@ -64,31 +64,36 @@
             <img src="../assets/tigre.png" alt="" class="animal-sprite anim-bob" style="--delay: 0.7s;" />
           </div>
 
-          <div class="text">
-          <header class="diary-title-bar">
-            <h2>¿Quieres enviar un email? ✉️</h2>
-          </header>
-          <p class="diary-intro">
-            ¿Tienes un proyecto en mente, una vacante o simplemente quieres saludar? <br>Déjame una notita aquí abajo y te respondo pronto.
-          </p>
-          <form class="diary-form" onsubmit="event.preventDefault(); alert('¡Gracias por tu mensaje! 💜');">
-            <label class="diary-field">
-              <span>Tu nombre</span>
-              <input type="text" placeholder="Ej. Ana" required />
-            </label>
+        <div class="text">
+  <header class="diary-title-bar">
+    <h2>¿Quieres enviar un email? ✉️</h2>
+  </header>
 
-            <label class="diary-field">
-              <span>Tu correo</span>
-              <input type="email" placeholder="ana@ejemplo.com" required />
-            </label>
+  <form class="diary-form" onsubmit="event.preventDefault(); alert('¡Gracias por tu mensaje! 🐥');">
+    <div class="diary-fields-scroll">
+      <p class="diary-intro">
+        ¿Tienes un proyecto en mente, una vacante o simplemente quieres saludar? <br>Déjame una notita aquí abajo y te respondo pronto.
+      </p>
 
-            <label class="diary-field">
-              <span>Mensaje</span>
-              <textarea rows="3" placeholder="Cuéntame en qué puedo ayudarte..." required></textarea>
-            </label>
-            <button type="submit" class="diary-submit">Enviar notita ✨</button>
-          </form>
-        </div>
+      <label class="diary-field">
+        <span>Tu nombre</span>
+        <input type="text" placeholder="Ej. Ana" required />
+      </label>
+
+      <label class="diary-field">
+        <span>Tu correo</span>
+        <input type="email" placeholder="ana@ejemplo.com" required />
+      </label>
+
+      <label class="diary-field">
+        <span>Mensaje</span>
+        <textarea rows="3" placeholder="Cuéntame en qué puedo ayudarte..." required></textarea>
+      </label>
+    </div>
+
+    <button type="submit" class="diary-submit">Enviar notita ✨</button>
+  </form>
+</div>
       </div>
     </div>
   </div>

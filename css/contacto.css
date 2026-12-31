@@ -115,17 +115,19 @@
 
 /* Bolsillo inferior con patrón de cuadritos (gingham) */
 .diary-pocket {
-    height: 100%;
-    width: 360px;
-    left: 0px;
-    position: absolute;
-    background-color: var(--cream-bg);
-    background-image: var(--plaid-pattern);
-    background-size: var(--plaid-size);
-    border-radius: 24px 0px 0px 24px;
-    box-shadow: 1px 0px 3px rgba(21, 20, 21, 0.55);
-    border-right: 2px solid var(--lav-dark);
-    z-index: 2;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: clamp(220px, 26vw, 360px); /* Shrinks smoothly with screen width */
+  background-color: var(--cream-bg);
+  background-image: var(--plaid-pattern);
+  background-size: var(--plaid-size);
+  border-radius: 24px 0 0 24px;
+  box-shadow: 1px 0 3px rgba(21, 20, 21, 0.55);
+  border-right: 2px solid var(--lav-dark);
+  z-index: 2;
+  box-sizing: border-box;
 }
 
 .diary-pocket::before {
@@ -142,27 +144,28 @@
 
 /* Tarjetita blanca asomándose del bolsillo */
 .memo-card {
-    position: relative;
-    width: 75%;
-    margin: 0 auto;
-    top: 47px;
-    left: 12px;
-    background-color: var(--cream-bg);
-    border-top: 1.5px solid var(--lav-dark);
-    border-left: 1.5px solid var(--lav-dark);
-    border-right: 1.5px solid var(--lav-dark);
-    border-radius: 5px 5px 0 0;
-    padding: 14px;
-    box-shadow: 0 4px 10px rgba(109, 89, 122, 0.08);
-    z-index: 2;
+  position: relative;
+  width: 78%;
+  margin: 0 auto;
+  top: 7%;
+  left: 3%;
+  background-color: var(--cream-bg);
+  border-top: 1.5px solid var(--lav-dark);
+  border-left: 1.5px solid var(--lav-dark);
+  border-right: 1.5px solid var(--lav-dark);
+  border-radius: 5px 5px 0 0;
+  padding: clamp(8px, 1.2vw, 14px);
+  box-shadow: 0 4px 10px rgba(109, 89, 122, 0.08);
+  box-sizing: border-box;
+  z-index: 2;
 }
 
 .back-pague {
   position: absolute;
-  width: 65%; /* Similar a .memo-card */
-  height: 60%; /* Ajusta según cuánto quieres que asome */
-  top: 42px;
-  left: 49px;
+  width: 72%;
+  height: 55%;
+  top: 6%;
+  left: 11%;
   background-color: var(--lav-dark);
   background-image:
     radial-gradient(circle, var(--lav-base) 4px, transparent 5.5px),
@@ -171,15 +174,15 @@
   background-position: 0 0, 20px 20px;
   transform: rotate(-12deg);
   border-radius: 5px;
-  z-index: 2; /* Detrás de .memo-card (que tiene 3) y de .pocket (que tiene 3 o 4) */
+  z-index: 2;
 }
 
 .memo-header {
   border: 1.5px solid var(--lav-dark);
   border-radius: 3px;
-  padding: 5px 10px;
+  padding: clamp(3px, 0.5vw, 5px) clamp(6px, 0.8vw, 10px);
   font-family: 'Fredoka', sans-serif;
-  font-size: 0.92rem;
+  font-size: clamp(0.75rem, 0.9vw, 0.92rem);
   color: var(--lav-dark);
   background-color: #f8f4fb;
     background-image:
@@ -189,29 +192,29 @@
     background-position:
         0 0,
         10px 10px;
-  margin-bottom: 10px;
+  margin-bottom: clamp(6px, 0.8vw, 10px);
 }
 
 .memo-list {
   list-style: none;
-  margin: 0 0 14px;
+  gap: clamp(4px, 0.6vw, 8px);
+  margin: 0 0 clamp(8px, 1vw, 14px);
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
 }
 
 .memo-link {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 10px;
   border-radius: 8px;
   text-decoration: none;
   color: var(--lav-dark);
   font-weight: 600;
-  font-size: 0.9rem;
   transition: background-color 0.15s ease, transform 0.15s ease;
+  font-size: clamp(0.74rem, 0.9vw, 0.9rem);
+  padding: clamp(4px, 0.5vw, 6px) clamp(6px, 0.8vw, 10px);
 }
 
 .memo-link:hover {
@@ -221,22 +224,22 @@
 
 .memo-note {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: clamp(0.72rem, 0.85vw, 0.84rem);
   line-height: 1.45;
   color: var(--lav-dark);
 }
 
 .pocket {
-  position: absolute; /* Cambiado de relative a absolute */
+  position: absolute;
   bottom: 0;
   left: 0;
-  width: 100%; /* Necesario porque al ser absolute pierde el ancho automático */
+  width: 100%;
   height: 57.5%;
   background-color: var(--cream-bg);
   background-image: var(--plaid-pattern);
   background-size: var(--plaid-size);
-  border-radius: 0 0 0 24px; /* Opcional: para que respete la curva de la esquina inferior izquierda de .diary-pocket */
-  z-index: 3; /* Para que quede por encima de .memo-card si quieres dar el efecto de bolsillo */
+  border-radius: 0 0 0 24px;
+  z-index: 3;
 }
 
 .pocket::before {
@@ -255,7 +258,7 @@
 
 .inside-pocket {
   position: relative;
-  width: 102.5%;
+  width: calc(100% + 9px);
   top: 0;
   left: -4.5px;
   height: 16%;
@@ -263,8 +266,8 @@
   background-image: var(--plaid-pattern);
   background-size: var(--plaid-size);
   border: 2px solid var(--lav-dark);
-  box-shadow: 1px 0px 3px rgba(21, 20, 21, 0.55);
-  border-radius: 9px 9px;
+  box-shadow: 1px 0 3px rgba(21, 20, 21, 0.55);
+  border-radius: 9px;
   z-index: 4;
 }
 
@@ -284,35 +287,35 @@
 /* Pasta exterior de la agenda abierta */
 .diary-cover {
   position: relative;
-    margin: 21px;
-    width: 100%;
-    padding-bottom: 1px;
-    right: 0px;
-    border-radius: 10px;
-    box-sizing: border-box;
-    display: grid;
-    border: 2px solid var(--lav-dark);
-    border-right: 3px solid var(--lav-dark);
-    border-bottom: 7px solid var(--lav-dark);
-    background-color: #d8c8e4;
-    background-image:
-        radial-gradient(
-            circle,
-            #f8f4fb 4px,
-            transparent 5.5px
-        ),
-        radial-gradient(
-            circle,
-            #f8f4fb 4px,
-            transparent 5.5px
-        );
-    background-size: 40px 40px;
-    background-position:
-        0 0,
-        20px 20px;
-    grid-template-columns: 1.05fr 26px 1fr;;
-    box-shadow: 0 10px 26px rgba(109, 89, 122, 0.14);
-    z-index: 1;
+  margin: 21px;
+  width: 100%;
+  padding-bottom: 1px;
+  right: 0px;
+  border-radius: 10px;
+  box-sizing: border-box;
+  display: grid;
+  border: 2px solid var(--lav-dark);
+  border-right: 3px solid var(--lav-dark);
+  border-bottom: 7px solid var(--lav-dark);
+  background-color: #d8c8e4;
+  background-image:
+      radial-gradient(
+          circle,
+          #f8f4fb 4px,
+          transparent 5.5px
+      ),
+      radial-gradient(
+          circle,
+          #f8f4fb 4px,
+          transparent 5.5px
+      );
+  background-size: 40px 40px;
+  background-position:
+      0 0,
+      20px 20px;
+  grid-template-columns: 1.05fr 26px 1fr;
+  box-shadow: 0 10px 26px rgba(109, 89, 122, 0.14);
+  z-index: 1;
 }
 
 /* ===== PÁGINA IZQUIERDA (BOLSILLO + MEMO) ===== */
@@ -374,28 +377,28 @@
 .text {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 15px;
-  width: 100%; /* Para que mantenga todo el ancho disponible de las líneas */
-  margin: auto 0; /* Lo centra verticalmente en medio de .diary-page */
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 29px,
-    rgba(216, 200, 228, 0.35) 29px,
-    rgba(216, 200, 228, 0.35) 30px
-  );
+  gap: 10px;
+  padding: 8px 12px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 96px;
+  margin-bottom: 24px;
+  height: calc(100% - 200px);
+  overflow: hidden;
+  position: relative;
+  z-index: 12;
 }
 
+/* Keep the title centered inside the scrollable area */
 .diary-title-bar {
-  position: absolute;
-  width: fit-content; /* Se ajusta al ancho del texto */
-  margin: 0 auto;     /* Centra la pastilla horizontalmente */
+  position: static;
+  width: fit-content;
+  margin: 0 auto;
   text-align: center;
   background-color: var(--lav-base);
   border-radius: 50px;
-  padding: 5px 22px;
-  top: 90px;
+  padding: 5px 20px;
+  flex-shrink: 0;
 }
 
 .diary-title-bar h2 {
@@ -416,10 +419,42 @@
 .diary-form {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  margin-top: 4px;
-  width: 90%;
-  margin: auto;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  gap: 10px;
+}
+
+.diary-fields-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 6px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 29px,
+    rgba(216, 200, 228, 0.35) 29px,
+    rgba(216, 200, 228, 0.35) 30px
+  );
+}
+
+.diary-fields-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.diary-fields-scroll::-webkit-scrollbar-track {
+  background: var(--lav-soft);
+  border-radius: 10px;
+}
+
+.diary-fields-scroll::-webkit-scrollbar-thumb {
+  background: var(--lav-accent);
+  border-radius: 10px;
 }
 
 .diary-field {
@@ -482,12 +517,8 @@
 }
 
 .diary-submit {
-  align-self: flex-end;
-  position: absolute;
-  margin: 50px 60px;
   bottom: 0px;
   left: 0px;
-  padding: 9px 22px;
   background-color: var(--lav-mid);
   color: var(--cream-bg);
   border: 2px solid var(--lav-mid);
@@ -498,6 +529,11 @@
   box-shadow: 0 3px 0 rgba(109, 89, 122, 0.3);
   transition: transform 0.15s ease, background-color 0.15s ease;
   z-index: 14;
+  position: static;
+  align-self: flex-start;
+  margin: 8px 0 0;
+  padding: 9px 22px;
+  flex-shrink: 0;
 }
 
 .diary-submit:hover {
@@ -507,24 +543,23 @@
   transform: translateY(-1px);
 }
 
-/* Moñito decorativo en la esquina superior izquierda de la tarjeta */
 .memo-bow {
   position: absolute;
-  top: -40px;      /* Sube para morder el borde superior de .memo-card */
-  left: -60px;     /* Sale un poquito hacia la izquierda sobre .back-pague */
-  width: 150px;     /* Ajusta el tamaño según la proporción de tu imagen */
+  top: -12%;
+  left: -18%;
+  width: clamp(64px, 11vw, 130px);
   height: auto;
-  transform: rotate(-18deg); /* Inclinación igual a la referencia */
-  filter: drop-shadow(0 3px 4px rgba(109, 89, 122, 0.22)); /* Sombrita suave de sticker */
+  transform: rotate(-18deg);
+  filter: drop-shadow(0 3px 4px rgba(109, 89, 122, 0.22));
   pointer-events: none;
-  z-index: 5;      /* Por encima de .memo-card y .back-pague */
+  z-index: 5;
 }
 
 /* Servilleta vertical de encaje asomándose junto al lomo */
 .diary-doily {
   position: absolute;
   top: 0px;
-  right: 8px;       /* Separación respecto al lomo central (.diary-spine) */
+  right: -20px;       /* Separación respecto al lomo central (.diary-spine) */
   bottom: 0px;
   height: 104%;
   width: auto;      /* Mantiene la proporción alargada 2:5 sin deformarse */
@@ -559,13 +594,13 @@
 
 .pocket-lace {
   position: absolute;
-  top: 67px;          /* Se pega justo debajo del borde inferior de .inside-pocket */
+  top: 100%; /* Glues it right underneath .inside-pocket at ANY height */
   left: 0;
   width: 100%;
-  height: 87px;       /* ¡Aquí controlas qué tan alto lo quieres! Sube o baja este número */
+  height: clamp(46px, 6vw, 87px);
   background-image: url("../assets/servilleta_pocket_contacto.png");
-  background-repeat: repeat-x;   /* Lo repite a lo ancho sin estirarlo */
-  background-size: auto 100%;    /* Escala proporcionalmente a la altura que pusiste */
+  background-repeat: repeat-x;
+  background-size: auto 100%;
   background-position: left top;
   pointer-events: none;
   border-right: 2px solid var(--lav-dark);
@@ -655,6 +690,466 @@
   72%           { transform: translateY(-8px) scale(0.95, 1.06); }
   85%           { transform: translateY(0) scale(1.05, 0.95); }
 }
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   1. MONITOR MEDIANO / LAPTOP 16" (<= 1710px o alto <= 900px)
+   ========================================= */
+@media (max-width: 1710px), (max-height: 900px) {
+  .memo-card {
+    top: 6%;
+    height: 90%;
+  }
+
+  .memo-bow {
+    top: -5%;
+  }
+
+  .diary-page {
+    padding-left: 56px;
+    padding-right: 56px;
+  }
+
+  .diary-keychain {
+    width: 140px;
+    top: -40px;
+  }
+
+  .animal-sprite {
+    width: 46px;
+  }
+
+  .diary-submit {
+    margin: 28px 42px;
+  }
+
+  .diary-intro {
+    margin: 10px 20px;
+  }
+
+  /* Lock the diary cover and right page height so the inner scrollbar triggers */
+  .contacto-page {
+    overflow: hidden;
+  }
+
+  .diary-cover {
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .diary-right {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .diary-page {
+    min-height: 0;
+    height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .diary-page {
+    padding-left: 56px;
+    padding-right: 56px;
+  }
+
+  .text {
+    margin-top: 66px;
+    margin-bottom: 18px;
+    height: calc(100% - 125px);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .diary-form {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .diary-fields-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .diary-submit {
+    position: static;
+    margin: 6px 0 0;
+    flex-shrink: 0;
+    margin-bottom: 10px;
+  }
+}
+
+/* =========================================
+   2. LAPTOP ESTÁNDAR (<= 1400px o alto <= 760px)
+   ========================================= */
+@media (max-width: 1400px), (max-height: 760px) {
+  .contacto-page {
+    height: calc(100vh - 175px);
+    max-height: calc(100vh - 105px);
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+    .contacto-page::before {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .diary-pocket {
+    width: 35%;
+  }
+
+  .diary-pocket::before {
+    content: "";
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .inside-pocket::before {
+  position: absolute;
+  top: 0;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+}
+
+  .diary-cover {
+    margin: 14px;
+    grid-template-columns: 1.085fr 26px 1fr;
+  }
+
+  .diary-keychain {
+    width: 98px;
+    top: -25px;
+  }
+
+  .diary-page {
+    padding-left: 38px;
+    padding-right: 38px;
+    overflow: hidden;
+  }
+
+  .text {
+    gap: 8px;
+  }
+
+  .diary-title-bar {
+    position: static;
+    margin: 0px auto 0;
+    padding: 4px 18px;
+  }
+
+  .diary-title-bar h2 {
+    font-size: 1.1rem;
+  }
+
+  .diary-intro {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .diary-form {
+    width: 100%;
+    gap: 4px;
+  }
+
+  .diary-field {
+    font-size: 0.8rem;
+  }
+
+  .diary-field input,
+  .diary-field textarea {
+    font-size: 0.83rem;
+    padding: 6px 10px;
+  }
+
+  .diary-field textarea {
+    min-height: 58px;
+    max-height: 95px;
+  }
+
+  .diary-submit {
+    position: static;
+    align-self: flex-start;
+    margin: 6px 0 0;
+    padding: 7px 18px;
+    font-size: 0.86rem;
+    margin-bottom: 10px;
+  }
+
+  .animals-top {
+    top: 12px;
+    left: 20px;
+    right: 20px;
+  }
+
+  .animals-bottom {
+    bottom: 12px;
+    right: 18px;
+    width: 45%;
+  }
+
+  .animal-sprite {
+    width: 40px;
+  }
+
+  .pocket {
+    height: 45%;
+  }
+
+  .memo-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* Keeps it in the visible upper part */
+  padding-top: clamp(12px, 1.8vw, 22px);
+  padding-bottom: clamp(10px, 1.5vw, 18px);
+  }
+
+  .memo-bow {
+    top: -30px;
+    left: -50px;
+  }
+}
+
+/* =========================================
+   3. LAPTOP CHICA / TABLET HORIZONTAL (<= 1100px o alto <= 650px)
+   ========================================= */
+@media (max-width: 1100px), (max-height: 650px) {
+  .diary-cover {
+    margin: 10px;
+    grid-template-columns: 0.85fr 18px 1.2fr;
+  }
+
+  .diary-keychain {
+    width: 80px;
+    top: -24px;
+  }
+
+  .diary-page {
+    padding-left: 26px;
+    padding-right: 26px;
+  }
+
+  .diary-title-bar {
+    margin-top: 24px;
+  }
+
+  .diary-title-bar h2 {
+    font-size: 0.98rem;
+  }
+
+  .animals-bottom {
+    display: none;
+  }
+
+  .animal-sprite {
+    width: 30px;
+  }
+}
+
+/* =========================================
+   4. TABLET CON MENÚ HAMBURGUESA (550px – 850px)
+   Stacked layout: Links card on top, diary form below
+   ========================================= */
+@media (max-width: 850px) {
+  .contacto-page {
+    height: auto;
+    max-height: none;
+    min-height: calc(100vh - 105px);
+    flex-direction: column;
+    align-items: stretch;
+    overflow: hidden;
+  }
+
+  .book-notch,
+  .diary-spine,
+  .diary-doily,
+  .diary-keychain,
+  .pocket,
+  .back-pague,
+  .animals-bottom {
+    display: none;
+  }
+
+  .diary-pocket {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-radius: 22px 22px 0 0;
+    border-right: none;
+    border-bottom: 2px dashed var(--lav-mid);
+    padding: 16px 14px 12px;
+    box-shadow: none;
+  }
+
+  .diary-pocket::before {
+    border-radius: 16px 16px 0 0;
+    bottom: 6px;
+  }
+
+  .memo-card {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 92%;
+    border: 1.5px solid var(--lav-dark);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .memo-bow {
+    width: 78px;
+    top: -22px;
+    left: -24px;
+  }
+
+  .memo-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .memo-link {
+    padding: 5px 10px;
+    font-size: 0.82rem;
+    background-color: var(--lav-soft);
+  }
+
+  .memo-note {
+    text-align: center;
+    font-size: 0.8rem;
+  }
+
+  .diary-cover {
+    margin: 12px;
+    display: flex;
+    flex-direction: column;
+    grid-template-columns: none;
+    width: auto;
+  }
+
+  .diary-left {
+    display: none;
+  }
+
+  .diary-right {
+    right: 0;
+    padding-bottom: 8px;
+  }
+
+  .diary-page {
+    padding: 14px 20px 18px;
+    border-radius: 8px;
+  }
+
+  .animals-top {
+    top: 8px;
+    left: 16px;
+    right: 16px;
+  }
+
+  .animal-sprite {
+    width: 32px;
+  }
+
+  .diary-title-bar {
+    position: static;
+    margin: 28px auto 0;
+    padding: 4px 16px;
+  }
+
+  .diary-title-bar h2 {
+    font-size: 1.05rem;
+  }
+
+  .diary-intro {
+    font-size: 0.82rem;
+    text-align: center;
+  }
+
+  .diary-form {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .diary-submit {
+    position: static;
+    align-self: center;
+    margin: 10px 0 0;
+    padding: 8px 24px;
+    font-size: 0.9rem;
+  }
+}
+
+/* =========================================
+   5. MÓVIL (<= 550px)
+   ========================================= */
+@media (max-width: 550px) {
+  .diary-cover {
+    margin: 8px;
+  }
+
+  .diary-page {
+    padding: 10px 12px 14px;
+  }
+
+  .animals-top {
+    top: 6px;
+    left: 10px;
+    right: 10px;
+  }
+
+  .animal-sprite {
+    width: 24px;
+  }
+
+  .diary-title-bar {
+    margin-top: 22px;
+    padding: 4px 12px;
+  }
+
+  .diary-title-bar h2 {
+    font-size: 0.95rem;
+  }
+
+  .diary-intro {
+    font-size: 0.78rem;
+  }
+
+  .memo-bow {
+    width: 62px;
+    top: -18px;
+    left: -18px;
+  }
+
+  .diary-submit {
+    width: 100%;
+  }
+}
+
+
+
+
+
 
 
 
