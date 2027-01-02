@@ -628,7 +628,7 @@ body {
   .nav-item:nth-child(4) { grid-column: 3; grid-row: 2; } /* Contacto */
 
   .nav-item {
-    width: 70%;
+    width: 100%;
     flex-direction: row;
     justify-content: center;
     align-items: center;
