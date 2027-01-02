@@ -234,6 +234,50 @@ body {
 
 
 
+/* Hidden by default on supported screens (450px – 1920px) */
+.screen-limit-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background-color: #fde8d6; /* Matches your warm pastel palette */
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  font-family: 'Quicksand', sans-serif;
+  color: #4A352F;
+  text-align: center;
+}
+
+.screen-limit-card {
+  max-width: 340px;
+  background-color: #fffdf8;
+  border: 2px dashed #b68b78;
+  border-radius: 20px;
+  padding: 24px 20px;
+  box-shadow: 0 8px 24px rgba(74, 53, 47, 0.14);
+}
+
+.screen-limit-icon {
+  font-size: 2rem;
+  margin: 0 0 8px;
+}
+
+.screen-limit-card h2 {
+  font-family: 'Fredoka', sans-serif;
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+  color: #6b4e3d;
+}
+
+.screen-limit-msg {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+
 
 
 
@@ -643,4 +687,14 @@ body {
   }
 }
 
+/* Show overlay if screen is smaller than 450px OR wider than 1920px */
+@media (max-width: 440px), (min-width: 1921px) {
+  .screen-limit-overlay {
+    display: flex;
+  }
+
+  body {
+    overflow: hidden;
+  }
+}
 
