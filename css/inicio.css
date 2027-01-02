@@ -1470,7 +1470,9 @@
    ========================================= */
 @media (max-width: 550px) {
   .pochette-frame {
-    height: 100%;
+    height: calc(100vh - 150px);
+    max-height: calc(100vh - 140px);
+    box-sizing: border-box;
     min-height: 0;
     overflow: hidden;
   }
