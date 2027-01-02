@@ -1024,8 +1024,9 @@
 }
 
 /* =========================================
-   4. TABLET CON MENÚ HAMBURGUESA (550px – 850px)
-   Stacked layout: Links card on top, diary form below
+   4. TABLET CON MENÚ HAMBURGUESA (<= 850px)
+   Top: 2 clean borderless blocks (Mis Links | Disponibilidad)
+   Bottom: Full-width diary form inside the purple polka-dot cover
    ========================================= */
 @media (max-width: 850px) {
   .contacto-page {
@@ -1043,97 +1044,173 @@
   .diary-keychain,
   .pocket,
   .back-pague,
+  .diary-left,
   .animals-bottom {
     display: none;
   }
 
+  /* Upper area: borderless 2-column interior */
   .diary-pocket {
     position: relative;
     width: 100%;
     height: auto;
-    border-radius: 22px 22px 0 0;
+    border-radius: none;
     border-right: none;
-    border-bottom: 2px dashed var(--lav-mid);
-    padding: 16px 14px 12px;
+    padding: 10px;
     box-shadow: none;
   }
 
   .diary-pocket::before {
-    border-radius: 16px 16px 0 0;
-    bottom: 6px;
+    border-radius: 24px;
   }
 
   .memo-card {
     position: relative;
     top: 0;
     left: 0;
-    width: 92%;
-    border: 1.5px solid var(--lav-dark);
-    border-radius: 10px;
-    padding: 10px 12px;
+    width: 100%;
+    height: 100%;
+    padding: 5px;
+    box-sizing: border-box;
+    border: none;
+    box-shadow: none;
+    background-color: transparent;
+
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    column-gap: 14px;
+    row-gap: 0;
+    align-items: stretch;
+    justify-items: center; /* Centers every item horizontally in its grid column */
   }
 
-  .memo-bow {
-    width: 78px;
-    top: -22px;
-    left: -24px;
+  /* Center the headers cleanly inside each column */
+  .memo-header:nth-of-type(1),
+  .memo-header:nth-of-type(2) {
+    width: 90%;
+    box-sizing: border-box;
+    border: none;
+    background: var(--lav-base);
+    border-radius: 14px;
+    text-align: center;
+    padding: 5px 12px;
+    margin-bottom: 5px;
+    font-size: 0.88rem;
+  }
+
+  .memo-header:nth-of-type(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .memo-header:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 1;
   }
 
   .memo-list {
-    flex-direction: row;
-    flex-wrap: wrap;
+    grid-column: 1;
+    grid-row: 2;
+    width: 90%; /* Matches the header width */
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     justify-content: center;
-    gap: 6px;
-    margin-bottom: 8px;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .memo-list li {
+    width: 100%;
   }
 
   .memo-link {
-    padding: 5px 10px;
+    width: 85%;
+    margin: 0 auto; /* Centers each pill inside its <li> */
+    box-sizing: border-box;
+    background-color: var(--cream-bg);
+    border-radius: 50px;
+    padding: 5px 12px;
     font-size: 0.82rem;
-    background-color: var(--lav-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
   }
 
+  /* Center the note card inside column 2 */
   .memo-note {
+    width: 85%; /* Matches header width above it */
+    box-sizing: border-box;
+    grid-column: 2;
+    grid-row: 2;
+    background-color: var(--cream-bg);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
   }
 
+  /* Keep the bow cute in the top-left corner */
+  .memo-bow {
+    width: 120px;
+    top: -25px;
+    left: -30px;
+  }
+
+  /* Lower purple polka-dot area: full width for the form */
   .diary-cover {
-    margin: 12px;
+    width: auto;
     display: flex;
     flex-direction: column;
-    grid-template-columns: none;
-    width: auto;
-  }
-
-  .diary-left {
-    display: none;
+    grid-template-columns: 1fr; /* Fixes the half-width squeeze */
+    background: transparent;
+    border: 0px;
   }
 
   .diary-right {
-    right: 0;
-    padding-bottom: 8px;
+    width: 100%;
+    left: 0px;
   }
 
   .diary-page {
-    padding: 14px 20px 18px;
-    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    max-height: auto; /* Adjust this to whatever height fits your screen */
+    overflow: hidden;
   }
 
   .animals-top {
-    top: 8px;
-    left: 16px;
-    right: 16px;
+    top: 2px;
+    left: 18px;
+    right: 18px;
   }
 
   .animal-sprite {
-    width: 32px;
+    width: 38px;
+  }
+
+  .text {
+    margin-top: 40px;
+    margin-bottom: 0;
+    height: auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
   }
 
   .diary-title-bar {
     position: static;
-    margin: 28px auto 0;
-    padding: 4px 16px;
+    margin: 5px auto;
+    padding: 5px 18px;
   }
 
   .diary-title-bar h2 {
@@ -1141,38 +1218,117 @@
   }
 
   .diary-intro {
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     text-align: center;
   }
 
   .diary-form {
-    width: 100%;
-    gap: 6px;
+    width: 80%;
+    margin: 0 auto;
+    gap: 8px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .diary-fields-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 6px;
   }
 
   .diary-submit {
     position: static;
     align-self: center;
-    margin: 10px 0 0;
-    padding: 8px 24px;
+    margin-bottom:5px;
+    padding: 8px 26px;
     font-size: 0.9rem;
   }
+
+  .contacto-page::before {
+    display: none;
+  }
+
+  .page-sparkles-frame {
+  object-fit: cover;
+}
 }
 
-/* =========================================
-   5. MÓVIL (<= 550px)
-   ========================================= */
 @media (max-width: 550px) {
+  /* 1. Lock the whole Contacto section to the screen height (no page scroll) */
+  .contacto-page {
+    height: calc(100vh - 150px); /* Change 105px to your exact navbar height */
+    max-height: calc(100vh - 105px);
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 2. Keep the top Links/Disponibilidad block compact so it leaves room */
+  .diary-pocket {
+    flex-shrink: 0;
+    padding: 6px 10px;
+  }
+
+  .memo-card {
+    padding: 2px;
+    column-gap: 8px;
+  }
+
+  .memo-header:nth-of-type(1),
+  .memo-header:nth-of-type(2) {
+    padding: 2px 8px;
+    margin-bottom: 4px;
+    font-size: 0.8rem;
+    width: 80%;
+  }
+
+  .memo-list {
+    gap: 4px;
+  }
+
+  .memo-link,
+  .memo-note {
+    padding: 3px 10px;
+    font-size: 0.76rem;
+    width: 75%;
+  }
+
+  /* 3. Make the notebook take ONLY the remaining height so its bottom border is always visible */
   .diary-cover {
-    margin: 8px;
+    flex: 1;
+    min-height: 0;
+    margin: 6px 8px 8px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .diary-right {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
 
   .diary-page {
-    padding: 10px 12px 14px;
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+    padding: 8px 14px 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
 
+  /* 4. Tighten spacing inside the notebook so title + inputs + button all show */
   .animals-top {
-    top: 6px;
+    top: 4px;
     left: 10px;
     right: 10px;
   }
@@ -1181,27 +1337,53 @@
     width: 24px;
   }
 
+  .text {
+    margin-top: 26px;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
   .diary-title-bar {
-    margin-top: 22px;
-    padding: 4px 12px;
+    margin: 2px auto 4px;
+    padding: 3px 12px;
   }
 
   .diary-title-bar h2 {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
   }
 
   .diary-intro {
-    font-size: 0.78rem;
+    font-size: 0.77rem;
+    margin: 0 0 4px;
+    line-height: 1.25;
   }
 
-  .memo-bow {
-    width: 62px;
-    top: -18px;
-    left: -18px;
+  .diary-form {
+    width: 92%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow: hidden;
+  }
+
+  .diary-fields-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto; /* Only the fields scroll if needed, never the notebook frame */
+    padding-right: 4px;
   }
 
   .diary-submit {
-    width: 100%;
+    position: static;
+    flex-shrink: 0;
+    margin: 6px auto 0;
+    padding: 6px 22px;
+    font-size: 0.85rem;
   }
 }
 
